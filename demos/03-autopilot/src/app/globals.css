@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* ===== Тема панели «Axis Автопилот» ===== */
+:root {
+  --bg: #f6f6f9;
+  --surface: #ffffff;
+  --surface-2: #eeeef4;
+  --ink: #17161f;
+  --muted: #5d5b6b;
+  --line: rgb(23 22 31 / 0.1);
+  --accent: #4b3bc9;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6e3fa;
+  --dark: #17161f;
+  --dark-ink: #f6f6f9;
+  /* График: одна серия, проверено валидатором dataviz */
+  --chart: #5b4bdb;
+  --chart-muted: #c9c6dc;
+  /* Статусы: только со значком и подписью */
+  --good: #13734a;
+  --good-soft: #def3e8;
+  --warning: #c77700;
+  --warning-soft: #fdf0d9;
+  --warning-ink: #7a4a00;
+  --critical: #c0262d;
+  --critical-soft: #fbe3e3;
+  /* Переписка в мессенджере */
+  --chat-head: #0f6e5f;
+  --chat-bg: #e9e2d8;
+  --chat-out: #d6f5c8;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-dark: var(--dark);
+  --color-dark-ink: var(--dark-ink);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-feature-settings: "ss01";
+  text-rendering: optimizeLegibility;
+}
+
+/* Якоря не прячутся под шапкой */
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Базовый ритм секций — 64 px (правило студии) */
+@utility section {
+  @apply px-5 py-16 md:px-10 lg:py-24;
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-[1200px];
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.18em] uppercase text-muted;
+}
+
+@utility h-display {
+  font-family: var(--font-display), serif;
+  @apply font-semibold leading-[0.95] tracking-[-0.035em];
+}
+
+@utility h-section {
+  font-family: var(--font-display), serif;
+  @apply text-4xl font-semibold leading-[1] tracking-[-0.03em] md:text-6xl;
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-[transform,background-color,color,box-shadow] duration-200 active:scale-[0.97];
+}
+
+@utility btn-primary {
+  @apply btn bg-accent text-accent-ink shadow-[0_10px_30px_-12px_var(--accent)] hover:brightness-110;
+}
+
+@utility btn-ghost {
+  @apply btn border border-line text-ink hover:bg-surface-2;
+}
+
+@utility btn-light {
+  @apply btn border border-white/30 text-white hover:bg-white/10;
+}
+
+@utility btn-arrow {
+  @apply inline-block transition-transform duration-200;
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+@utility card {
+  @apply rounded-3xl border border-line bg-surface;
+}
+
+@utility field {
+  @apply w-full rounded-2xl border border-line bg-surface px-4 py-3.5 text-base text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@utility panel-card {
+  @apply rounded-3xl border border-line bg-surface shadow-[0_1px_2px_rgb(23_22_31/0.04)];
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
