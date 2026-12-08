@@ -2,14 +2,19 @@ import type { DemoLink } from "@/content";
 
 /**
  * Адреса живых демок берутся из переменных окружения (после деплоя на Vercel).
- * NEXT_PUBLIC_* подставляются при сборке, поэтому имена записаны явно.
+ * Основные имена — DEMO_*_URL (без префикса: Vercel разрешает им любой тип, в том числе Secret).
+ * Старые имена NEXT_PUBLIC_DEMO_*_URL тоже работают. Список демок рисуется на сервере,
+ * поэтому переменные без префикса здесь доступны.
  */
+const env = (name: string) => process.env[`DEMO_${name}_URL`] || process.env[`NEXT_PUBLIC_DEMO_${name}_URL`] || undefined;
+const clinic = env("CLINIC");
+
 const urls: Record<DemoLink["env"], string | undefined> = {
-  salon: process.env.NEXT_PUBLIC_DEMO_SALON_URL,
-  barber: process.env.NEXT_PUBLIC_DEMO_BARBER_URL,
-  clinic: process.env.NEXT_PUBLIC_DEMO_CLINIC_URL,
-  clinicCalc: process.env.NEXT_PUBLIC_DEMO_CLINIC_URL && `${process.env.NEXT_PUBLIC_DEMO_CLINIC_URL.replace(/\/$/, "")}/calculator`,
-  autopilot: process.env.NEXT_PUBLIC_DEMO_AUTOPILOT_URL,
+  salon: env("SALON"),
+  barber: env("BARBER"),
+  clinic,
+  clinicCalc: clinic && `${clinic.replace(/\/$/, "")}/calculator`,
+  autopilot: env("AUTOPILOT"),
 };
 
 export const demoUrl = (env: DemoLink["env"]) => urls[env] || null;

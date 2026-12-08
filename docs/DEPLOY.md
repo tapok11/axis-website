@@ -16,7 +16,7 @@
 ## Порядок
 1. Выложить проекты 1–4, скопировать их адреса вида `https://axis-salon.vercel.app`.
 2. В проекте 5 (Settings → Environment Variables) добавить:
-   - `NEXT_PUBLIC_DEMO_SALON_URL`, `NEXT_PUBLIC_DEMO_BARBER_URL`, `NEXT_PUBLIC_DEMO_CLINIC_URL`, `NEXT_PUBLIC_DEMO_AUTOPILOT_URL`
+   - `DEMO_SALON_URL`, `DEMO_BARBER_URL`, `DEMO_CLINIC_URL`, `DEMO_AUTOPILOT_URL` (любой тип, можно Secret; старые имена с NEXT_PUBLIC_ тоже работают)
    - по желанию `NEXT_PUBLIC_CONTACT_WHATSAPP` (цифры, 77001234567) и `NEXT_PUBLIC_CONTACT_TELEGRAM` (без @).
    - в демке 4 можно добавить `NEXT_PUBLIC_AXIS_URL` = адрес сайта 5 (ссылка «Сделано в Axis Website»).
 3. Deployments → Redeploy проекта 5.
