@@ -1,6 +1,6 @@
 # Как выложить портфолио на Vercel (бесплатно, HTTPS сам)
 
-Нужно 5 проектов на Vercel. Каждый — отдельная папка. Проще всего: залить папку `axis-website` в GitHub
+Нужно 6 проектов на Vercel. Каждый — отдельная папка. Проще всего: залить папку `axis-website` в GitHub
 (одним репозиторием), а в Vercel при импорте указывать **Root Directory** нужной папки.
 
 | # | Проект на Vercel | Root Directory | Переменные |
@@ -9,16 +9,18 @@
 | 2 | axis-barber | `demos/01-beauty-booking` | `NEXT_PUBLIC_VERTICAL=barber` |
 | 3 | axis-clinic | `demos/02-clinic-calculator` | — |
 | 4 | axis-autopilot | `demos/03-autopilot` | — |
-| 5 | axis-website | `site` | адреса 1–4 (ниже) |
+| 6 | axis-shop | `demos/04-local-shop` | — |
+| 5 | axis-website | `site` | адреса 1–4 и 6 (ниже) |
 
 Все демки работают **без ключей** (демо-режим). Framework: Next.js определится сам.
 
 ## Порядок
-1. Выложить проекты 1–4, скопировать их адреса вида `https://axis-salon.vercel.app`.
+1. Выложить проекты 1–4 и 6 (мини-магазин), скопировать их адреса вида `https://axis-salon.vercel.app`.
 2. В проекте 5 (Settings → Environment Variables) добавить:
-   - `DEMO_SALON_URL`, `DEMO_BARBER_URL`, `DEMO_CLINIC_URL`, `DEMO_AUTOPILOT_URL` (любой тип, можно Secret; старые имена с NEXT_PUBLIC_ тоже работают)
-   - по желанию `NEXT_PUBLIC_CONTACT_WHATSAPP` (цифры, 77001234567) и `NEXT_PUBLIC_CONTACT_TELEGRAM` (без @).
-   - в демке 4 можно добавить `NEXT_PUBLIC_AXIS_URL` = адрес сайта 5 (ссылка «Сделано в Axis Website»).
+   - `DEMO_SALON_URL`, `DEMO_BARBER_URL`, `DEMO_CLINIC_URL`, `DEMO_AUTOPILOT_URL`, `DEMO_SHOP_URL` (пока пусто — на кнопке «Открыть магазин · скоро») (любой тип, можно Secret; старые имена с NEXT_PUBLIC_ тоже работают)
+   - **`NEXT_PUBLIC_CONTACT_WHATSAPP`** (цифры, 77001234567) и **`NEXT_PUBLIC_CONTACT_TELEGRAM`** (без @) — без них кнопки мессенджеров в нижней панели, у формы, в футере и в /privacy не показываются. По желанию `NEXT_PUBLIC_CONTACT_EMAIL` (для /privacy).
+   - переменные с NEXT_PUBLIC_ вшиваются при сборке: после изменения нужен Redeploy.
+   - в демке 4 (Автопилот) и в мини-магазине можно добавить `NEXT_PUBLIC_AXIS_URL` = адрес сайта 5 (ссылка «Сделано в Axis Website»).
 3. Deployments → Redeploy проекта 5.
 
 ## Чтобы заявки с сайта студии приходили вам

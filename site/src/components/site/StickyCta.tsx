@@ -4,8 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/content";
+import { hasMessengers } from "@/lib/contacts";
+import { MessengerIcons } from "./Messengers";
 
-/** Закреплённая кнопка на телефоне (Приоритет 1, п. 2). Прячется, когда видна форма. */
+/**
+ * Закреплённая панель на телефоне (Приоритет 1, п. 2): WhatsApp и Telegram в 1 тап + кнопка заявки.
+ * Прячется, когда видна форма (там те же кнопки мессенджеров).
+ */
 export default function StickyCta() {
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -44,9 +49,13 @@ export default function StickyCta() {
       }`}
       inert={!visible}
     >
-      <div className="flex items-center gap-3 rounded-full bg-surface/90 p-1.5 pl-5 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.6)] ring-1 ring-line backdrop-blur-xl">
-        <span className="text-xs leading-tight text-muted">{site.contact.responsePromise}</span>
-        <Link href="/#contact" className="btn-primary ml-auto">
+      <div className="flex items-center gap-2 rounded-full bg-surface/90 p-1.5 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.6)] ring-1 ring-line backdrop-blur-xl">
+        {hasMessengers ? (
+          <MessengerIcons />
+        ) : (
+          <span className="pl-3.5 text-sm leading-tight text-muted">{site.contact.responsePromise}</span>
+        )}
+        <Link href="/#contact" className={`btn-primary ml-auto ${hasMessengers ? "flex-1 px-4" : ""}`}>
           {site.ui.cta}
         </Link>
       </div>

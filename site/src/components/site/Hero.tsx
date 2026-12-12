@@ -47,7 +47,7 @@ export default function Hero() {
 
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
         <div>
-          <p className="h-fade mb-6 inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-muted">
+          <p className="h-fade mb-6 inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-sm font-semibold tracking-[0.12em] uppercase text-muted">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
             {hero.eyebrow}
           </p>

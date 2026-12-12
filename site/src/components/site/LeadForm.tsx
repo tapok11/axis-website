@@ -5,11 +5,12 @@ import { useState, type FormEvent } from "react";
 import { site } from "@/content";
 import { isPhoneComplete } from "@/lib/format";
 import { ERROR_TEXT, postJson } from "@/lib/api";
-import { directContacts } from "@/lib/demos";
 import PhoneInput from "@/components/forms/PhoneInput";
 import Consent from "@/components/forms/Consent";
 import Honeypot from "@/components/forms/Honeypot";
 import Reveal from "./Reveal";
+import { MessengerButtons } from "./Messengers";
+import { hasMessengers } from "@/lib/contacts";
 
 /**
  * Заявка на проект. Проверка в браузере — для удобства;
@@ -58,16 +59,8 @@ export default function LeadForm() {
             </span>
             {contact.responsePromise}
           </p>
-          {(directContacts.whatsapp || directContacts.telegram) && (
-            <div className="mt-8 flex flex-wrap gap-3">
-              {directContacts.whatsapp && (
-                <a className="btn-ghost" href={`https://wa.me/${directContacts.whatsapp}`} target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
-              )}
-              {directContacts.telegram && (
-                <a className="btn-ghost" href={`https://t.me/${directContacts.telegram}`} target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
-              )}
-            </div>
-          )}
+          <MessengerButtons className="mt-8" />
+          {hasMessengers && <p className="mt-4 text-sm text-muted">Удобнее без формы? Напишите в мессенджер, ответим там же.</p>}
         </Reveal>
 
         <form onSubmit={submit} noValidate className="relative flex flex-col gap-5 rounded-3xl border border-line bg-bg p-6 md:p-8">

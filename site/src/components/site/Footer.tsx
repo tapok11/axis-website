@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/content";
-import { directContacts } from "@/lib/demos";
+import { contacts } from "@/lib/contacts";
+import { TelegramIcon, WhatsAppIcon } from "./Messengers";
 import Logo from "./Logo";
 
 export default function Footer() {
@@ -25,17 +26,25 @@ export default function Footer() {
           <p className="eyebrow mb-4">Связаться</p>
           <ul className="space-y-2.5 text-sm">
             <li><Link href="/#contact" className="text-muted hover:text-ink">Оставить заявку</Link></li>
-            {directContacts.whatsapp && (
-              <li><a href={`https://wa.me/${directContacts.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-ink">WhatsApp</a></li>
+            {contacts.whatsapp && (
+              <li>
+                <a href={contacts.whatsapp.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2.5 text-muted hover:text-ink">
+                  <WhatsAppIcon className="size-5 text-[#25d366]" /> WhatsApp
+                </a>
+              </li>
             )}
-            {directContacts.telegram && (
-              <li><a href={`https://t.me/${directContacts.telegram}`} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-ink">Telegram</a></li>
+            {contacts.telegram && (
+              <li>
+                <a href={contacts.telegram.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2.5 text-muted hover:text-ink">
+                  <TelegramIcon className="size-5 text-[#29a9eb]" /> Telegram
+                </a>
+              </li>
             )}
             <li><Link href="/privacy" className="text-muted hover:text-ink">Политика конфиденциальности</Link></li>
           </ul>
         </div>
       </div>
-      <div className="container-x mt-12 flex flex-wrap justify-between gap-3 border-t border-line pt-6 text-xs text-muted">
+      <div className="container-x mt-12 flex flex-wrap justify-between gap-3 border-t border-line pt-6 text-sm text-muted">
         <span>Axis Website</span>
         <span>Демо на сайте работают на вымышленных данных</span>
       </div>
