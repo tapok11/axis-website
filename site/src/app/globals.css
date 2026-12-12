@@ -70,7 +70,7 @@ section[id] {
 }
 
 @utility eyebrow {
-  @apply text-xs font-semibold tracking-[0.18em] uppercase text-muted;
+  @apply text-sm font-semibold tracking-[0.14em] uppercase text-muted;
 }
 
 @utility h-display {

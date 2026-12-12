@@ -24,7 +24,9 @@ export function formatDuration(min: number): string {
 /** Оставляет только национальные цифры номера (без кода страны). */
 export function phoneDigits(input: string): string {
   const cc = market.phone.countryCode.replace(/\D/g, "");
-  let d = input.replace(/\D/g, "");
+  // «+7» в начале — код страны, а не первая цифра номера (иначе маска съедает цифру при вводе)
+  const t = input.trim();
+  let d = (t.startsWith(market.phone.countryCode) ? t.slice(market.phone.countryCode.length) : t).replace(/\D/g, "");
   if (d.startsWith(cc) && d.length > market.phone.nationalDigits) d = d.slice(cc.length);
   else if (cc === "7" && d.startsWith("8") && d.length > market.phone.nationalDigits) d = d.slice(1);
   return d.slice(0, market.phone.nationalDigits);

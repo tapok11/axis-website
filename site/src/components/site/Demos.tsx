@@ -13,7 +13,7 @@ export default function Demos() {
           id="demos-title"
           eyebrow="Живые демо"
           title="Не картинки, а сайты, которые работают"
-          text="Вместо чужих логотипов и выдуманных отзывов — три демки на нашем движке. Откройте, запишитесь, посчитайте цену, поставьте оценку боту."
+          text="Вместо чужих логотипов и выдуманных отзывов — живые демки на нашем движке, по одной на каждую нишу. Откройте, запишитесь, соберите корзину, посчитайте цену, поставьте оценку боту."
         />
         <div className="space-y-24 md:space-y-32">
           {site.demos.map((d, i) => (
@@ -33,7 +33,7 @@ export default function Demos() {
                 <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
                   {d.works.map((w) => (
                     <li key={w} className="flex gap-2.5 rounded-2xl bg-surface p-3.5 text-sm leading-snug">
-                      <span aria-hidden="true" className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent text-[11px] font-bold text-accent-ink">✓</span>
+                      <span aria-hidden="true" className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-accent-ink">✓</span>
                       {w}
                     </li>
                   ))}
@@ -54,6 +54,13 @@ export default function Demos() {
                     );
                   })}
                 </div>
+                <p className="mt-4 flex gap-2.5 text-sm leading-relaxed text-muted">
+                  <span aria-hidden="true" className="shrink-0 text-accent">↳</span>
+                  <span>
+                    <span className="font-semibold text-ink">Что попробовать: </span>
+                    {d.scenario}
+                  </span>
+                </p>
               </Reveal>
             </article>
           ))}

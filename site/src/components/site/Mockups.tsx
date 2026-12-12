@@ -139,8 +139,75 @@ export function PhoneChat() {
   );
 }
 
+export function ShopScreen() {
+  const items = [
+    { name: "Медовик", price: "14 900 ₸", from: "#e8b86a", to: "#b9772f" },
+    { name: "Эклеры, 6 шт", price: "6 400 ₸", from: "#7a4a35", to: "#4a2a1d" },
+    { name: "Макарон, 12 шт", price: "7 200 ₸", from: "#f1b7c3", to: "#c86c86" },
+  ];
+  return (
+    <div className="relative aspect-[16/10] bg-[#f6efe6] p-[5%] text-[#2b1d16]">
+      <div className="flex items-center justify-between text-[1.6cqw]">
+        <span style={{ fontFamily: "Georgia, serif" }} className="text-[3cqw] tracking-tight">КОРИЦА</span>
+        <span className="rounded-full bg-[#a8324f] px-[2.4cqw] py-[1cqw] text-white">Корзина · 3</span>
+      </div>
+      <div className="mt-[3.5%] flex gap-[1.2cqw] text-[1.5cqw]">
+        {["Все", "Торты", "Пирожные", "Наборы"].map((t, i) => (
+          <span key={t} className={`rounded-full px-[1.8cqw] py-[0.7cqw] ${i === 1 ? "bg-[#2b1d16] text-[#f6efe6]" : "border border-[#2b1d16]/15"}`}>{t}</span>
+        ))}
+      </div>
+      <div className="mt-[3.5%] grid grid-cols-3 gap-[2cqw]">
+        {items.map((it) => (
+          <div key={it.name} className="rounded-[2cqw] bg-white p-[1.6cqw] shadow-[0_8px_20px_-12px_rgb(43_29_22/0.35)]">
+            <div className="relative aspect-[4/3] rounded-[1.4cqw] bg-gradient-to-b from-[#fbf6ef] to-[#efe4d6]">
+              <div className="absolute inset-x-[14%] bottom-[12%] h-[10%] rounded-[50%] bg-white" />
+              <div className="absolute inset-x-[22%] top-[36%] bottom-[16%] rounded-b-[50%_30%]" style={{ background: it.to }} />
+              <div className="absolute inset-x-[22%] top-[26%] h-[22%] rounded-[50%]" style={{ background: it.from }} />
+            </div>
+            <p className="mt-[1.2cqw] text-[1.6cqw] font-semibold">{it.name}</p>
+            <div className="mt-[0.6cqw] flex items-center justify-between text-[1.5cqw]">
+              <span>{it.price}</span>
+              <span className="grid size-[3.2cqw] place-items-center rounded-full bg-[#a8324f] text-white">+</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function ShopCheckout() {
+  return (
+    <div className="w-full rounded-[18px] border border-[#2b1d16]/10 bg-white p-[7%] text-[11px] text-[#2b1d16] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)]">
+      <p className="text-[13px] font-semibold">Оформление заказа</p>
+      <div className="mt-2 grid grid-cols-2 gap-1.5">
+        <span className="rounded-lg bg-[#2b1d16] py-1.5 text-center text-[#f6efe6]">Доставка</span>
+        <span className="rounded-lg border border-[#2b1d16]/15 py-1.5 text-center">Самовывоз</span>
+      </div>
+      <p className="mt-2 text-[#7a6a60]">Завтра · 12:00–14:00</p>
+      <div className="mt-2 space-y-1 border-t border-[#2b1d16]/10 pt-2">
+        <p className="flex justify-between"><span>Товары</span><span>28 500 ₸</span></p>
+        <p className="flex justify-between"><span>Доставка</span><span className="text-[#2f7a4a]">бесплатно</span></p>
+        <p className="flex justify-between text-[13px] font-semibold"><span>Итого</span><span>28 500 ₸</span></p>
+      </div>
+      <span className="mt-2.5 block rounded-full bg-[#a8324f] py-2 text-center font-semibold text-white">Оформить заказ</span>
+    </div>
+  );
+}
+
 /** Превью для карточки демки */
-export function DemoMockup({ kind }: { kind: "beauty" | "clinic" | "autopilot" }) {
+export function DemoMockup({ kind }: { kind: "beauty" | "clinic" | "autopilot" | "shop" }) {
+  if (kind === "shop")
+    return (
+      <div aria-hidden="true" className="relative sm:pr-[14%]">
+        <Browser url="koritsa.kz" className="[container-type:inline-size]">
+          <ShopScreen />
+        </Browser>
+        <div className="absolute right-0 -bottom-[8%] hidden w-[36%] sm:block">
+          <ShopCheckout />
+        </div>
+      </div>
+    );
   if (kind === "beauty")
     return (
       <div aria-hidden="true" className="relative pb-[14%]">

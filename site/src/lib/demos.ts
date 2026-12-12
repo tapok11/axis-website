@@ -15,12 +15,7 @@ const urls: Record<DemoLink["env"], string | undefined> = {
   clinic,
   clinicCalc: clinic && `${clinic.replace(/\/$/, "")}/calculator`,
   autopilot: env("AUTOPILOT"),
+  shop: env("SHOP"),
 };
 
 export const demoUrl = (env: DemoLink["env"]) => urls[env] || null;
-
-/** Контакты студии для прямой связи (необязательны). */
-export const directContacts = {
-  whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || null, // только цифры: 77001234567
-  telegram: process.env.NEXT_PUBLIC_CONTACT_TELEGRAM || null, // имя без @
-};

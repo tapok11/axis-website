@@ -29,7 +29,7 @@ export default async function OgImage() {
           <div style={{ display: "flex", color: accent }}>записывают клиентов</div>
         </div>
         <div style={{ display: "flex", gap: 16, fontSize: 26 }}>
-          {["Запись 24/7", "Калькулятор цены", "Отзывы в 2GIS", "3 живых демо"].map((t) => (
+          {["Запись 24/7", "Калькулятор цены", "Отзывы в 2GIS", "Мини-магазин"].map((t) => (
             <div key={t} style={{ display: "flex", padding: "10px 22px", borderRadius: 999, border: "1px solid rgba(243,242,236,0.2)" }}>{t}</div>
           ))}
         </div>
