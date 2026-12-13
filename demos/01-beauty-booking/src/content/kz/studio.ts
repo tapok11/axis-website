@@ -89,9 +89,9 @@ export const studio: StudioContent = {
     addressNote: "Демонстрационный адрес",
     phone: "+7 (700) 000-00-00",
     phoneHref: "tel:+77000000000",
-    whatsapp: "", // демо: номера нет — ссылка скрыта
-    telegram: "",
-    instagram: "",
+    whatsapp: "https://wa.me/77000000000",
+    telegram: "https://t.me/",
+    instagram: "https://instagram.com/",
     hours: "Ежедневно 10:00–21:00",
     openHour: 10,
     closeHour: 21,
