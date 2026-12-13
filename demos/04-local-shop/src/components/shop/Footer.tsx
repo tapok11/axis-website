@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { shop } from "@/content";
+import { shop, ui } from "@/content";
 import Logo from "./Logo";
 
 export default function Footer() {
@@ -11,28 +11,28 @@ export default function Footer() {
           <Logo />
           <p className="mt-4 max-w-[34ch] text-sm leading-relaxed text-muted">{shop.brand.tagline}. {shop.contacts.hours}.</p>
         </div>
-        <nav aria-label="Разделы сайта">
-          <p className="eyebrow mb-3">Разделы</p>
+        <nav aria-label={ui.navFooter}>
+          <p className="eyebrow mb-3">{ui.footer.sections}</p>
           <ul className="space-y-1 text-[15px]">
-            <li><Link href="/#catalog" className="inline-block py-1.5 text-muted hover:text-ink">Каталог</Link></li>
-            <li><Link href="/#delivery" className="inline-block py-1.5 text-muted hover:text-ink">Доставка и самовывоз</Link></li>
-            <li><Link href="/checkout" className="inline-block py-1.5 text-muted hover:text-ink">Оформить заказ</Link></li>
+            <li><Link href="/#catalog" className="inline-block py-1.5 text-muted hover:text-ink">{ui.footer.catalog}</Link></li>
+            <li><Link href="/#delivery" className="inline-block py-1.5 text-muted hover:text-ink">{ui.footer.delivery}</Link></li>
+            <li><Link href="/checkout" className="inline-block py-1.5 text-muted hover:text-ink">{ui.footer.checkout}</Link></li>
           </ul>
         </nav>
         <div>
-          <p className="eyebrow mb-3">Информация</p>
+          <p className="eyebrow mb-3">{ui.footer.info}</p>
           <ul className="space-y-1 text-[15px]">
             <li className="py-1.5 text-muted">{shop.contacts.address}</li>
-            <li><Link href="/privacy" className="inline-block py-1.5 text-muted hover:text-ink">Политика конфиденциальности</Link></li>
+            <li><Link href="/privacy" className="inline-block py-1.5 text-muted hover:text-ink">{ui.footer.privacy}</Link></li>
           </ul>
         </div>
       </div>
       <div className="container-x mt-10 flex flex-wrap justify-between gap-3 border-t border-line pt-6 text-sm text-muted">
-        <span>Демо-магазин: название, адрес и товары вымышленные</span>
+        <span>{ui.footer.demo}</span>
         {axis ? (
-          <a href={axis} className="underline-offset-4 hover:underline">Сделано в Axis Website</a>
+          <a href={axis} className="underline-offset-4 hover:underline">{ui.footer.madeBy}</a>
         ) : (
-          <span>Сделано в Axis Website</span>
+          <span>{ui.footer.madeBy}</span>
         )}
       </div>
     </footer>

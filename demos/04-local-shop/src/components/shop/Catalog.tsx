@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { shop } from "@/content";
+import { shop, ui } from "@/content";
 import { formatPrice } from "@/lib/format";
 import QtyStepper from "@/components/cart/QtyStepper";
 import { cart, useCart } from "@/components/cart/store";
@@ -17,10 +17,10 @@ export default function Catalog() {
       <div className="container-x">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow mb-3">Каталог</p>
-            <h2 id="catalog-title" className="h-section">Сегодня на витрине</h2>
+            <p className="eyebrow mb-3">{ui.sections.catalog.eyebrow}</p>
+            <h2 id="catalog-title" className="h-section">{ui.sections.catalog.title}</h2>
           </div>
-          <div role="group" aria-label="Категории" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0">
+          <div role="group" aria-label={ui.sections.catalog.categories} className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0">
             {shop.categories.map((c) => (
               <button
                 key={c.id}
@@ -53,14 +53,14 @@ export default function Catalog() {
                     <span className="shrink-0 text-sm text-muted">{p.size}</span>
                   </div>
                   <p className="mt-1.5 flex-1 text-[15px] leading-relaxed text-muted">{p.text}</p>
-                  {p.preorder && <p className="mt-2 text-sm font-medium text-accent">Под заказ за 1 день</p>}
+                  {p.preorder && <p className="mt-2 text-sm font-medium text-accent">{ui.sections.catalog.preorder}</p>}
                   <div className="mt-4 flex items-center justify-between gap-3">
                     <span className="text-xl font-bold tabular-nums">{formatPrice(p.price)}</span>
                     {qty > 0 ? (
                       <QtyStepper id={p.id} qty={qty} name={p.name} />
                     ) : (
                       <button type="button" onClick={() => cart.add(p.id)} className="btn-primary min-h-11 px-5">
-                        В корзину
+                        {ui.sections.catalog.toCart}
                       </button>
                     )}
                   </div>

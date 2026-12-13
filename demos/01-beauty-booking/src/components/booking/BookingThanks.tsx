@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import { studio } from "@/content";
+import { studio, t, fill } from "@/content";
 import { formatDateLong, formatTime } from "@/lib/format";
 import { BOOKING_STORAGE_KEY, type BookingSummary } from "@/lib/booking";
 import { buildIcs, downloadIcs } from "@/lib/ics";
@@ -28,7 +28,7 @@ export default function BookingThanks() {
       start,
       durationMin: service.durationMin,
       location: studio.contacts.address,
-      description: `Мастер: ${master?.name ?? ""}. Телефон: ${studio.contacts.phone}`,
+      description: fill(t.bookingThanks.calendarDescription, { master: master?.name ?? "", phone: studio.contacts.phone }),
     });
     downloadIcs("zapis.ics", ics);
   }
@@ -40,28 +40,28 @@ export default function BookingThanks() {
           <path d="M5 12.5 10 17l9-10" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="[stroke-dasharray:24] animate-[draw_0.6s_ease-out_both]" />
         </svg>
       </div>
-      <h1 className="h-display mt-6 text-5xl">{data ? `${data.name}, вы записаны!` : "Вы записаны!"}</h1>
+      <h1 className="h-display mt-6 text-5xl">{data ? fill(t.bookingThanks.titleNamed, { name: data.name }) : t.bookingThanks.title}</h1>
 
       {ready && service && start ? (
         <dl className="mt-8 grid gap-4 rounded-2xl bg-surface-2 p-5 text-left text-sm sm:grid-cols-2">
-          <div><dt className="text-muted">Услуга</dt><dd className="font-semibold">{service.name}</dd></div>
-          <div><dt className="text-muted">Мастер</dt><dd className="font-semibold">{master?.name}</dd></div>
-          <div><dt className="text-muted">Когда</dt><dd className="font-semibold first-letter:uppercase">{formatDateLong(start)}, {formatTime(start)}</dd></div>
-          <div><dt className="text-muted">Где</dt><dd className="font-semibold">{studio.contacts.address}</dd></div>
+          <div><dt className="text-muted">{t.bookingThanks.service}</dt><dd className="font-semibold">{service.name}</dd></div>
+          <div><dt className="text-muted">{t.bookingThanks.master}</dt><dd className="font-semibold">{master?.name}</dd></div>
+          <div><dt className="text-muted">{t.bookingThanks.when}</dt><dd className="font-semibold first-letter:uppercase">{formatDateLong(start)}, {formatTime(start)}</dd></div>
+          <div><dt className="text-muted">{t.bookingThanks.where}</dt><dd className="font-semibold">{studio.contacts.address}</dd></div>
         </dl>
       ) : (
-        ready && <p className="mt-6 text-muted">Детали записи мы отправим вам в сообщении.</p>
+        ready && <p className="mt-6 text-muted">{t.bookingThanks.detailsSoon}</p>
       )}
 
-      <p className="mt-6 leading-relaxed text-muted">Будем ждать вас! Если планы изменятся, просто напишите или позвоните нам: {studio.contacts.phone}.</p>
+      <p className="mt-6 leading-relaxed text-muted">{fill(t.bookingThanks.waiting, { phone: studio.contacts.phone })}</p>
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
         {service && start && (
           <button type="button" onClick={addToCalendar} className="btn-primary">
-            Добавить в календарь
+            {t.bookingThanks.addToCalendar}
           </button>
         )}
-        <Link href="/" className="btn-ghost">На главную</Link>
+        <Link href="/" className="btn-ghost">{t.toHome}</Link>
       </div>
     </div>
   );

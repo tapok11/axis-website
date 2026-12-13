@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { market } from "@/config/markets";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import { mapEmbedUrl } from "@/lib/maps";
 
 /**
@@ -15,7 +15,7 @@ export default function MapEmbed() {
   if (show) {
     return (
       <iframe
-        title={`Карта: ${studio.contacts.address}`}
+        title={`${t.mapTitle}: ${studio.contacts.address}`}
         src={mapEmbedUrl()}
         className="h-full min-h-[360px] w-full rounded-3xl border-0"
         loading="lazy"
@@ -49,7 +49,7 @@ export default function MapEmbed() {
           </svg>
         </span>
         <span className="rounded-full bg-bg px-4 py-2 text-sm font-semibold shadow-sm">
-          Показать карту {market.map.provider === "2gis" ? "2GIS" : "Google"}
+          {t.mapShow} {market.map.provider === "2gis" ? "2GIS" : "Google"}
         </span>
       </span>
     </button>

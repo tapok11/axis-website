@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 
 /** Закреплённая кнопка записи на мобильном (Приоритет 1, п. 2). */
 export default function StickyCta() {
@@ -34,7 +34,7 @@ export default function StickyCta() {
         <Link href="/booking" className="btn-primary flex-1">
           {studio.ui.bookNow}
         </Link>
-        <a href={studio.contacts.phoneHref} className="btn-ghost min-w-12 px-0" aria-label={`Позвонить: ${studio.contacts.phone}`}>
+        <a href={studio.contacts.phoneHref} className="btn-ghost min-w-12 px-0" aria-label={`${t.call}: ${studio.contacts.phone}`}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
           </svg>

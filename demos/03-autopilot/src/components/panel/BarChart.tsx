@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { text as panelText } from "@/data/demo";
 
 /**
  * Столбчатая диаграмма для одной серии: тонкие столбцы со скруглённым верхом,
@@ -82,7 +83,7 @@ export default function BarChart({
           return (
             <g>
               <line x1={x} x2={x} y1={pad.t - 6} y2={pad.t + innerH} stroke="var(--ink)" strokeDasharray="3 3" strokeWidth={1} opacity={0.5} />
-              <text x={x + 6} y={pad.t + 4} className="fill-ink text-[11px] font-medium">Подключили Автопилот</text>
+              <text x={x + 6} y={pad.t + 4} className="fill-ink text-[11px] font-medium">{panelText.chart.connected}</text>
             </g>
           );
         })()}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import BookingWizard from "@/components/booking/BookingWizard";
 
@@ -13,8 +13,8 @@ export default function BookingPage() {
   return (
     <div className="section pt-28 md:pt-32">
       <div className="container-x">
-        <Breadcrumbs items={[{ label: "Онлайн-запись" }]} />
-        <h1 className="h-display mt-6 mb-10 text-5xl md:text-7xl">Онлайн-запись</h1>
+        <Breadcrumbs items={[{ label: t.booking.pageTitle }]} />
+        <h1 className="h-display mt-6 mb-10 text-5xl md:text-7xl">{t.booking.pageTitle}</h1>
         <BookingWizard />
       </div>
     </div>

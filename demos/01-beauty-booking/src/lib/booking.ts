@@ -1,4 +1,6 @@
 /** Общие типы записи для браузера. */
+import { t } from "@/content";
+
 export interface BookingSummary {
   serviceId: string;
   masterId: string;
@@ -8,13 +10,7 @@ export interface BookingSummary {
 
 export const BOOKING_STORAGE_KEY = "axis-booking";
 
-export const ERROR_TEXT: Record<string, string> = {
-  slot_taken: "Это время только что заняли. Выберите, пожалуйста, другое — список обновлён.",
-  rate_limited: "Слишком много попыток. Подождите несколько минут и попробуйте снова.",
-  validation: "Проверьте, пожалуйста, поля формы.",
-  server_error: "Не получилось отправить. Попробуйте ещё раз или позвоните нам.",
-  network: "Нет связи с сервером. Проверьте интернет и попробуйте снова.",
-};
+export const ERROR_TEXT: Record<string, string> = t.apiErrors;
 
 export async function postJson(url: string, body: unknown): Promise<{ status: number; data: Record<string, unknown> }> {
   try {

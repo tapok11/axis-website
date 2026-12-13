@@ -33,3 +33,25 @@ WhatsApp: нужен WhatsApp Cloud API (Meta) → `WHATSAPP_TOKEN`, `WHATSAPP_P
 - Карта 2GIS открывается по кнопке.
 - Ссылка на сайт в Telegram показывает красивое превью.
 - Отправить тестовую заявку с сайта студии.
+
+## Английские версии демок для европейской визитки (site-eu)
+
+Те же папки, новый проект Vercel на каждую демку. Казахские проекты не трогаем.
+
+| Проект Vercel | Root Directory | Переменные |
+|---|---|---|
+| салон EN | `demos/01-beauty-booking` | `NEXT_PUBLIC_MARKET=eu`, `NEXT_PUBLIC_VERTICAL=salon` |
+| барбершоп EN | `demos/01-beauty-booking` | `NEXT_PUBLIC_MARKET=eu`, `NEXT_PUBLIC_VERTICAL=barber` |
+| клиника EN | `demos/02-clinic-calculator` | `NEXT_PUBLIC_MARKET=eu` |
+| Автопилот EN | `demos/03-autopilot` | `NEXT_PUBLIC_MARKET=eu` |
+| магазин EN | `demos/04-local-shop` | `NEXT_PUBLIC_MARKET=eu` |
+
+Без Supabase демки работают в режиме памяти, как казахские. Для салона EN не задавайте Supabase-переменные, пока база не готова.
+
+Потом в проекте **site-eu** → Settings → Environment Variables:
+- `DEMO_SALON_URL`, `DEMO_BARBER_URL`, `DEMO_CLINIC_URL`, `DEMO_AUTOPILOT_URL`, `DEMO_SHOP_URL` — адреса новых английских проектов;
+- `NEXT_PUBLIC_DEMOS_LANG=en` — убирает подпись «Interface in Russian»;
+- `DEMO_SALON_NOTE=off` — убирает пометку про салон, когда запись в салоне EN работает.
+Затем Redeploy.
+
+В английском Автопилоте бот отзывов зовёт в Google всех клиентов, а низкая оценка дополнительно уведомляет владельца: отбирать только хорошие отзывы запрещают правила Google и законы ЕС.

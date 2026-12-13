@@ -6,6 +6,7 @@ import {
   defaultTemplates,
   reviewLog as seedLog,
   services,
+  text,
   type Channel,
   type Client,
   type ReviewEvent,
@@ -13,7 +14,7 @@ import {
 
 export interface Settings {
   channel: Channel;
-  threshold: number; // оценка, начиная с которой отправляем в 2GIS
+  threshold: number; // оценка, начиная с которой оценка считается высокой
   delayHours: number; // через сколько часов после визита спросить
   templates: typeof defaultTemplates;
   cycles: Record<string, number>;
@@ -82,7 +83,7 @@ function reducer(state: State, action: Action): State {
     case "untoast":
       return { ...state, toasts: state.toasts.filter((t) => t.id !== action.id) };
     case "reset":
-      return { ...initial, toasts: [{ id: ++toastId, text: "Демо-данные сброшены" }] };
+      return { ...initial, toasts: [{ id: ++toastId, text: text.settings.resetToast }] };
   }
 }
 
@@ -120,8 +121,8 @@ export function fill(template: string, vars: Record<string, string | number>) {
 export const channelName = (c: Channel) => (c === "whatsapp" ? "WhatsApp" : "Telegram");
 
 export function ago(minutes: number) {
-  if (minutes < 60) return `${minutes} мин назад`;
+  if (minutes < 60) return fill(text.units.minAgo, { n: minutes });
   const h = Math.round(minutes / 60);
-  if (h < 24) return `${h} ч назад`;
-  return `${Math.round(h / 24)} дн. назад`;
+  if (h < 24) return fill(text.units.hAgo, { n: h });
+  return fill(text.units.dAgo, { n: Math.round(h / 24) });
 }

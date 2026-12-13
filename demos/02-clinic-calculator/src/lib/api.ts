@@ -1,10 +1,6 @@
-export const ERROR_TEXT: Record<string, string> = {
-  rate_limited: "Слишком много попыток. Подождите несколько минут и попробуйте снова.",
-  validation: "Проверьте, пожалуйста, поля формы.",
-  bad_calc: "Расчёт устарел. Обновите страницу и попробуйте снова.",
-  server_error: "Не получилось отправить. Попробуйте ещё раз или позвоните нам.",
-  network: "Нет связи с сервером. Проверьте интернет и попробуйте снова.",
-};
+import { t } from "@/content";
+
+export const ERROR_TEXT: Record<string, string> = t.apiErrors;
 
 export async function postJson(url: string, body: unknown): Promise<{ status: number; data: Record<string, unknown> }> {
   try {

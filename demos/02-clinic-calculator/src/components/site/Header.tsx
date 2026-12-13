@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import Logo from "./Logo";
 
 export default function Header() {
@@ -55,7 +55,7 @@ export default function Header() {
       <div className="container-x flex h-[72px] items-center justify-between gap-6 px-5 md:px-10">
         <Logo />
 
-        <nav aria-label="Основная навигация" className="hidden lg:block">
+        <nav aria-label={t.navMain} className="hidden lg:block">
           <ul className="flex items-center gap-8 text-[15px] font-medium">
             {studio.nav.map((item) => (
               <li key={item.href}>
@@ -98,7 +98,7 @@ export default function Header() {
         hidden={!open}
         className="fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto bg-bg px-5 pt-8 pb-28 text-ink lg:hidden"
       >
-        <nav aria-label="Мобильная навигация">
+        <nav aria-label={t.navMobile}>
           <ul className="flex flex-col gap-1">
             {studio.nav.map((item, i) => (
               <li key={item.href} className="overflow-hidden">

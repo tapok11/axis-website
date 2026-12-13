@@ -1,21 +1,23 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { studioInfo, type Client } from "@/data/demo";
+import { studioInfo, text, type Client } from "@/data/demo";
 import { channelName, clientStatus, fill, serviceName, usePanel, type ClientStatus } from "./store";
 
+const R = text.returns;
+
 const FILTERS: { id: "all" | ClientStatus; label: string }[] = [
-  { id: "due", label: "Пора напомнить" },
-  { id: "soon", label: "Скоро" },
-  { id: "reminded", label: "Напомнено" },
-  { id: "all", label: "Все" },
+  { id: "due", label: R.filters.due },
+  { id: "soon", label: R.filters.soon },
+  { id: "reminded", label: R.filters.reminded },
+  { id: "all", label: R.filters.all },
 ];
 
 const STATUS_TEXT: Record<ClientStatus, string> = {
-  due: "Пора напомнить",
-  soon: "Скоро",
-  ok: "Рано",
-  reminded: "Напомнено",
+  due: R.filters.due,
+  soon: R.filters.soon,
+  ok: R.filters.ok,
+  reminded: R.filters.reminded,
 };
 
 /** База возврата: кому пора повторить услугу, с персональным напоминанием. */
@@ -61,8 +63,8 @@ export default function Returns() {
   function remind(ids: string[]) {
     if (!ids.length) return;
     dispatch({ type: "remind", ids });
-    const who = ids.length === 1 ? state.clients.find((c) => c.id === ids[0])?.name : `${ids.length} клиентам`;
-    dispatch({ type: "toast", text: `Напоминание отправлено в ${channelName(settings.channel)}: ${who}` });
+    const who = ids.length === 1 ? state.clients.find((c) => c.id === ids[0])?.name : fill(R.toastMany, { n: ids.length });
+    dispatch({ type: "toast", text: fill(R.toastOne, { channel: channelName(settings.channel), who: who ?? "" }) });
   }
 
   return (
@@ -70,19 +72,19 @@ export default function Returns() {
       <section className="panel-card p-5 md:p-6" aria-labelledby="base-title">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 id="base-title" className="text-lg font-semibold tracking-[-0.02em]">База клиентов</h2>
-            <p className="text-sm text-muted">Срок считается по услуге: маникюр раз в {settings.cycles.manicure} дн., окрашивание раз в {settings.cycles.color} дн.</p>
+            <h2 id="base-title" className="text-lg font-semibold tracking-[-0.02em]">{R.baseTitle}</h2>
+            <p className="text-sm text-muted">{fill(R.baseSub, { manicure: settings.cycles.manicure, color: settings.cycles.color })}</p>
           </div>
           <button type="button" className="btn-primary min-h-11 px-5 text-sm" disabled={!due.length} onClick={() => {
               remind(due.map((c) => c.id));
               setFilter("reminded");
             }}>
-            {due.length ? `Напомнить всем (${due.length})` : "Все напомнены ✓"}
+            {due.length ? fill(R.remindAll, { n: due.length }) : R.allReminded}
           </button>
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-2">
-          <div role="group" aria-label="Фильтр по статусу" className="flex flex-wrap gap-1.5">
+          <div role="group" aria-label={R.filterLabel} className="flex flex-wrap gap-1.5">
             {FILTERS.map((f) => (
               <button
                 key={f.id}
@@ -96,13 +98,13 @@ export default function Returns() {
             ))}
           </div>
           <label className="ml-auto w-full sm:w-56">
-            <span className="sr-only">Поиск по имени или номеру</span>
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Поиск: имя или 2 цифры" className="field py-2.5 text-sm" />
+            <span className="sr-only">{R.searchLabel}</span>
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={R.searchPlaceholder} className="field py-2.5 text-sm" />
           </label>
         </div>
 
-        <ul className="mt-4 divide-y divide-line" aria-label="Клиенты">
-          {list.length === 0 && <li className="py-10 text-center text-sm text-muted">Никого не нашли. Попробуйте другой фильтр.</li>}
+        <ul className="mt-4 divide-y divide-line" aria-label={R.clientsLabel}>
+          {list.length === 0 && <li className="py-10 text-center text-sm text-muted">{R.empty}</li>}
           {list.map((c) => {
             const cycle = settings.cycles[c.serviceId];
             const pct = Math.min(100, Math.round((c.daysAgo / cycle) * 100));
@@ -129,8 +131,8 @@ export default function Returns() {
                   </span>
                   <span className="order-3 col-span-2 sm:order-none sm:col-span-1">
                     <span className="flex justify-between text-xs text-muted">
-                      <span>{c.daysAgo} дн. назад</span>
-                      <span>цикл {cycle}</span>
+                      <span>{fill(text.units.daysAgo, { n: c.daysAgo })}</span>
+                      <span>{fill(text.units.cycle, { n: cycle })}</span>
                     </span>
                     <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-surface-2" aria-hidden="true">
                       <span className="block h-full rounded-full" style={{ width: `${pct}%`, background: c.status === "due" ? "var(--warning)" : "var(--chart)" }} />
@@ -145,20 +147,20 @@ export default function Returns() {
       </section>
 
       <section ref={previewRef} className="panel-card h-fit scroll-mt-32 p-5 md:p-6 xl:sticky xl:top-24" aria-labelledby="preview-title">
-        <h2 id="preview-title" className="text-lg font-semibold tracking-[-0.02em]">Напоминание</h2>
+        <h2 id="preview-title" className="text-lg font-semibold tracking-[-0.02em]">{R.previewTitle}</h2>
         {selected ? (
           <>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               <div className="rounded-2xl bg-surface-2 p-3">
-                <dt className="text-muted">Визитов</dt>
+                <dt className="text-muted">{R.visits}</dt>
                 <dd className="text-xl font-semibold">{selected.visits}</dd>
               </div>
               <div className="rounded-2xl bg-surface-2 p-3">
-                <dt className="text-muted">Последняя оценка</dt>
+                <dt className="text-muted">{R.lastRating}</dt>
                 <dd className="text-xl font-semibold">{selected.rating ? `${selected.rating} ★` : "—"}</dd>
               </div>
             </dl>
-            <p className="mt-4 text-sm text-muted">Сообщение в {channelName(settings.channel)}, подставлено автоматически:</p>
+            <p className="mt-4 text-sm text-muted">{fill(R.messageIn, { channel: channelName(settings.channel) })}</p>
             <div className="mt-2 rounded-2xl rounded-bl-md bg-[var(--chat-bg)] p-4 text-[14px] leading-relaxed text-[#111]">
               {message(selected)}
             </div>
@@ -168,14 +170,14 @@ export default function Returns() {
               disabled={selected.status === "reminded"}
               onClick={() => remind([selected.id])}
             >
-              {selected.status === "reminded" ? "Уже отправлено ✓" : "Отправить напоминание"}
+              {selected.status === "reminded" ? R.alreadySent : R.send}
             </button>
             <p className="mt-3 text-xs text-muted">
-              В рабочей версии Автопилот отправляет такие сообщения сам каждое утро в 10:00. Кнопка нужна, чтобы отправить вручную.
+              {R.autoNote}
             </p>
           </>
         ) : (
-          <p className="mt-4 text-sm text-muted">Выберите клиента в списке.</p>
+          <p className="mt-4 text-sm text-muted">{R.pick}</p>
         )}
       </section>
     </div>

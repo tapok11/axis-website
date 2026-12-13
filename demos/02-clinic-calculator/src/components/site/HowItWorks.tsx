@@ -1,4 +1,4 @@
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import Reveal from "./Reveal";
 
 export default function HowItWorks() {
@@ -6,8 +6,8 @@ export default function HowItWorks() {
     <section aria-labelledby="how-title" className="section bg-surface-2">
       <div className="container-x">
         <Reveal>
-          <p className="eyebrow mb-4">Как проходит лечение</p>
-          <h2 id="how-title" className="h-section max-w-[18ch]">От расчёта до гарантии — прозрачно</h2>
+          <p className="eyebrow mb-4">{t.sections.how.eyebrow}</p>
+          <h2 id="how-title" className="h-section max-w-[18ch]">{t.sections.how.title}</h2>
         </Reveal>
         <ol className="mt-12 grid gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-4">
           {studio.steps.map((step, i) => (

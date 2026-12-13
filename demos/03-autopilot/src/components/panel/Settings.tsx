@@ -1,14 +1,10 @@
 "use client";
 
-import { services, type Channel } from "@/data/demo";
-import { usePanel, type Settings as S } from "./store";
+import { services, text, type Channel } from "@/data/demo";
+import { fill, usePanel, type Settings as S } from "./store";
 
-const TEMPLATE_LABELS: Record<keyof S["templates"], { title: string; hint: string }> = {
-  review: { title: "Просьба оценить визит", hint: "Уходит через N часов после визита" },
-  positive: { title: "Ответ на высокую оценку", hint: "Вместе с кнопкой «Оставить отзыв в 2GIS»" },
-  negative: { title: "Ответ на низкую оценку", hint: "Отзыв уходит владельцу, не на карты" },
-  reminder: { title: "Напоминание о повторном визите", hint: "Когда прошёл цикл услуги" },
-};
+const T = text.settings;
+const TEMPLATE_LABELS: Record<keyof S["templates"], { title: string; hint: string }> = T.templates;
 
 export default function Settings() {
   const { state, dispatch } = usePanel();
@@ -19,8 +15,8 @@ export default function Settings() {
     <div className="grid gap-4 xl:grid-cols-[1fr_1.3fr]">
       <div className="space-y-4">
         <section className="panel-card p-5 md:p-6" aria-labelledby="ch-title">
-          <h2 id="ch-title" className="text-lg font-semibold tracking-[-0.02em]">Канал сообщений</h2>
-          <p className="text-sm text-muted">Куда писать клиентам. Уведомления о негативе приходят владельцу туда же.</p>
+          <h2 id="ch-title" className="text-lg font-semibold tracking-[-0.02em]">{T.channelTitle}</h2>
+          <p className="text-sm text-muted">{T.channelSub}</p>
           <div role="radiogroup" aria-labelledby="ch-title" className="mt-4 grid grid-cols-2 gap-2">
             {(["whatsapp", "telegram"] as Channel[]).map((c) => (
               <button
@@ -32,27 +28,27 @@ export default function Settings() {
                 className={`rounded-2xl border p-4 text-left transition-colors ${settings.channel === c ? "border-accent bg-accent-soft" : "border-line hover:bg-surface-2"}`}
               >
                 <span className="block font-semibold">{c === "whatsapp" ? "WhatsApp" : "Telegram"}</span>
-                <span className="text-sm text-muted">{c === "whatsapp" ? "Привычнее клиентам в Казахстане" : "Бесплатно, бот за 5 минут"}</span>
+                <span className="text-sm text-muted">{c === "whatsapp" ? T.whatsappHint : T.telegramHint}</span>
               </button>
             ))}
           </div>
         </section>
 
         <section className="panel-card p-5 md:p-6" aria-labelledby="rules-title">
-          <h2 id="rules-title" className="text-lg font-semibold tracking-[-0.02em]">Правила бота отзывов</h2>
+          <h2 id="rules-title" className="text-lg font-semibold tracking-[-0.02em]">{T.rulesTitle}</h2>
           <label className="mt-4 block">
-            <span className="label">В 2GIS отправлять от оценки</span>
+            <span className="label">{T.thresholdLabel}</span>
             <select className="field" value={settings.threshold} onChange={(e) => set({ threshold: Number(e.target.value) })}>
-              <option value={4}>4 и 5 звёзд</option>
-              <option value={5}>Только 5 звёзд</option>
+              <option value={4}>{T.threshold4}</option>
+              <option value={5}>{T.threshold5}</option>
             </select>
           </label>
           <label className="mt-4 block">
-            <span className="label">Спросить оценку через</span>
+            <span className="label">{T.delayLabel}</span>
             <select className="field" value={settings.delayHours} onChange={(e) => set({ delayHours: Number(e.target.value) })}>
               {[1, 2, 3, 24].map((h) => (
                 <option key={h} value={h}>
-                  {h === 24 ? "на следующий день" : `${h} ч после визита`}
+                  {h === 24 ? T.nextDay : fill(T.afterVisit, { n: h })}
                 </option>
               ))}
             </select>
@@ -60,8 +56,8 @@ export default function Settings() {
         </section>
 
         <section className="panel-card p-5 md:p-6" aria-labelledby="cyc-title">
-          <h2 id="cyc-title" className="text-lg font-semibold tracking-[-0.02em]">Циклы услуг</h2>
-          <p className="text-sm text-muted">Через сколько дней клиенту обычно пора снова.</p>
+          <h2 id="cyc-title" className="text-lg font-semibold tracking-[-0.02em]">{T.cyclesTitle}</h2>
+          <p className="text-sm text-muted">{T.cyclesSub}</p>
           <ul className="mt-4 space-y-2">
             {services.map((s) => (
               <li key={s.id} className="flex items-center justify-between gap-3">
@@ -79,7 +75,7 @@ export default function Settings() {
                     }}
                     className="field w-20 py-2 text-center text-sm"
                   />
-                  <span className="text-sm text-muted">дн.</span>
+                  <span className="text-sm text-muted">{text.units.days}</span>
                 </span>
               </li>
             ))}
@@ -88,9 +84,9 @@ export default function Settings() {
       </div>
 
       <section className="panel-card h-fit p-5 md:p-6" aria-labelledby="tpl-title">
-        <h2 id="tpl-title" className="text-lg font-semibold tracking-[-0.02em]">Тексты сообщений</h2>
+        <h2 id="tpl-title" className="text-lg font-semibold tracking-[-0.02em]">{T.textsTitle}</h2>
         <p className="text-sm text-muted">
-          Можно менять. Подстановки: <code className="rounded bg-surface-2 px-1">{"{name}"}</code>{" "}
+          {T.textsSub} <code className="rounded bg-surface-2 px-1">{"{name}"}</code>{" "}
           <code className="rounded bg-surface-2 px-1">{"{master}"}</code> <code className="rounded bg-surface-2 px-1">{"{service}"}</code>{" "}
           <code className="rounded bg-surface-2 px-1">{"{days}"}</code> <code className="rounded bg-surface-2 px-1">{"{link}"}</code>
         </p>
@@ -110,7 +106,7 @@ export default function Settings() {
           ))}
         </div>
         <button type="button" className="btn-ghost mt-6 min-h-11 text-sm" onClick={() => dispatch({ type: "reset" })}>
-          Сбросить демо-данные
+          {T.reset}
         </button>
       </section>
     </div>

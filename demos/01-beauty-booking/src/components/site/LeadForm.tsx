@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import { isPhoneComplete } from "@/lib/format";
 import { ERROR_TEXT, postJson } from "@/lib/booking";
 import PhoneInput from "@/components/forms/PhoneInput";
@@ -30,9 +30,9 @@ export default function LeadForm() {
   async function submit(e: FormEvent) {
     e.preventDefault();
     const next: Record<string, string> = {};
-    if (name.trim().length < 2) next.name = "Укажите имя — минимум 2 буквы";
-    if (!isPhoneComplete(phone)) next.phone = "Проверьте номер телефона";
-    if (!consent) next.consent = "Нужно согласие на обработку данных";
+    if (name.trim().length < 2) next.name = t.errors.name;
+    if (!isPhoneComplete(phone)) next.phone = t.errors.phone;
+    if (!consent) next.consent = t.errors.consent;
     setErrors(next);
     setFormError("");
     if (Object.keys(next).length) return;
@@ -47,7 +47,7 @@ export default function LeadForm() {
     <section id="contact-form" aria-labelledby="lead-title" className="section">
       <div className="container-x grid gap-10 md:grid-cols-2 md:gap-16">
         <Reveal>
-          <p className="eyebrow mb-4">Заявка</p>
+          <p className="eyebrow mb-4">{t.sections.lead.eyebrow}</p>
           <h2 id="lead-title" className="h-section">{leadForm.title}</h2>
           <p className="mt-5 max-w-[40ch] leading-relaxed text-muted">{leadForm.text}</p>
           <p className="mt-8 inline-flex items-center gap-3 rounded-full bg-accent-soft px-5 py-3 text-sm font-semibold">
@@ -92,7 +92,7 @@ export default function LeadForm() {
           </div>
           {formError && <p role="alert" className="rounded-2xl bg-accent-soft p-4 text-sm font-medium">{formError}</p>}
           <button type="submit" disabled={sending} className="btn-primary min-h-14 text-base disabled:opacity-60">
-            {sending ? "Отправляем…" : leadForm.submit}
+            {sending ? t.sending : leadForm.submit}
           </button>
           <p className="text-center text-sm text-muted">{leadForm.responsePromise}</p>
         </form>

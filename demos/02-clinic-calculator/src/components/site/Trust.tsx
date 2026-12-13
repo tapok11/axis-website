@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import Reveal from "./Reveal";
 
 /** Bento «Почему нам доверяют». Без выдуманных отзывов и цифр. */
@@ -9,8 +9,8 @@ export default function Trust() {
     <section aria-labelledby="trust-title" className="section bg-surface-2">
       <div className="container-x">
         <Reveal>
-          <p className="eyebrow mb-4">Почему нам доверяют</p>
-          <h2 id="trust-title" className="h-section max-w-[18ch]">Честная цена и понятный план лечения</h2>
+          <p className="eyebrow mb-4">{t.sections.trust.eyebrow}</p>
+          <h2 id="trust-title" className="h-section max-w-[18ch]">{t.sections.trust.title}</h2>
         </Reveal>
         <div className="mt-12 grid gap-3 md:grid-cols-3">
           <Reveal className="md:row-span-2">

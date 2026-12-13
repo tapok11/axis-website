@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 
 export default function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
   const all = [{ label: studio.ui.home, href: "/" }, ...items];
   return (
-    <nav aria-label="Хлебные крошки" className="text-sm text-muted">
+    <nav aria-label={t.breadcrumbs} className="text-sm text-muted">
       <ol className="flex flex-wrap items-center gap-2">
         {all.map((item, i) => (
           <li key={item.label} className="flex items-center gap-2">

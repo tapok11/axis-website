@@ -1,5 +1,5 @@
 import { market } from "@/config/markets";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import { mapOpenUrl, mapRouteUrl } from "@/lib/maps";
 import MapEmbed from "./MapEmbed";
 import Reveal from "./Reveal";
@@ -11,24 +11,24 @@ export default function Contacts() {
     <section id="contacts" aria-labelledby="contacts-title" className="section bg-surface">
       <div className="container-x grid gap-10 md:grid-cols-[1fr_1.3fr] md:gap-12">
         <Reveal>
-          <p className="eyebrow mb-4">Контакты</p>
-          <h2 id="contacts-title" className="h-section">Ждём вас</h2>
+          <p className="eyebrow mb-4">{t.sections.contacts.eyebrow}</p>
+          <h2 id="contacts-title" className="h-section">{t.sections.contacts.title}</h2>
           <dl className="mt-10 space-y-6">
             <div>
-              <dt className="text-sm text-muted">Адрес</dt>
+              <dt className="text-sm text-muted">{t.sections.contacts.address}</dt>
               <dd className="mt-1 text-lg font-semibold">{c.address}</dd>
               <dd className="text-sm text-muted">{c.addressNote}</dd>
             </div>
             <div>
-              <dt className="text-sm text-muted">Как найти</dt>
+              <dt className="text-sm text-muted">{t.sections.contacts.howToFind}</dt>
               <dd className="mt-1 leading-relaxed">{c.howToFind}</dd>
             </div>
             <div>
-              <dt className="text-sm text-muted">Часы работы</dt>
+              <dt className="text-sm text-muted">{t.sections.contacts.hours}</dt>
               <dd className="mt-1 text-lg font-semibold">{c.hours}</dd>
             </div>
             <div>
-              <dt className="text-sm text-muted">Телефон</dt>
+              <dt className="text-sm text-muted">{t.sections.contacts.phone}</dt>
               <dd className="mt-1 text-lg font-semibold"><a href={c.phoneHref}>{c.phone}</a></dd>
             </div>
           </dl>

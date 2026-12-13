@@ -1,4 +1,4 @@
-import { shop } from "@/content";
+import { shop, ui } from "@/content";
 
 /** FAQ — ровно 5 вопросов. Нативный <details>: работает без JS. */
 export default function Faq() {
@@ -6,8 +6,8 @@ export default function Faq() {
     <section id="faq" aria-labelledby="faq-title" className="section bg-surface">
       <div className="container-x grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
         <div>
-          <p className="eyebrow mb-3">Частые вопросы</p>
-          <h2 id="faq-title" className="h-section">Коротко о заказе</h2>
+          <p className="eyebrow mb-3">{ui.sections.faq.eyebrow}</p>
+          <h2 id="faq-title" className="h-section">{ui.sections.faq.title}</h2>
         </div>
         <div className="divide-y divide-line border-y border-line">
           {shop.faq.map((item) => (

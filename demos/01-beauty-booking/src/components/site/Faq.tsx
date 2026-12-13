@@ -1,4 +1,4 @@
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import Reveal from "./Reveal";
 
 /** FAQ — ровно 5 вопросов (Приоритет 1, п. 5). Нативный <details>: работает без JS. */
@@ -7,8 +7,8 @@ export default function Faq() {
     <section id="faq" aria-labelledby="faq-title" className="section bg-surface-2">
       <div className="container-x grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
         <Reveal>
-          <p className="eyebrow mb-4">Частые вопросы</p>
-          <h2 id="faq-title" className="h-section">Отвечаем заранее</h2>
+          <p className="eyebrow mb-4">{t.sections.faq.eyebrow}</p>
+          <h2 id="faq-title" className="h-section">{t.sections.faq.title}</h2>
         </Reveal>
         <div className="divide-y divide-line border-y border-line">
           {studio.faq.map((item) => (

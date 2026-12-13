@@ -1,3 +1,4 @@
+import { ui } from "@/content";
 import Link from "next/link";
 import { market } from "@/config/markets";
 
@@ -7,8 +8,8 @@ export default function Consent({ checked, onChange, id }: { checked: boolean; o
     <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-muted">
       <input id={id} type="checkbox" required checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--accent)]" />
       <span>
-        {market.legal.consentText} в соответствии с{" "}
-        <Link href="/privacy" className="text-ink underline underline-offset-2">политикой конфиденциальности</Link>
+        {market.legal.consentText} {ui.consentJoin}{" "}
+        <Link href="/privacy" className="text-ink underline underline-offset-2">{ui.privacyLink}</Link>
       </span>
     </label>
   );

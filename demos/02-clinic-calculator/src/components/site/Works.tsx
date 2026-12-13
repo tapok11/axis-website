@@ -1,7 +1,7 @@
 "use client";
 
 import Masonry from "@/components/react-bits/Masonry/Masonry";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import imageLoader from "@/lib/image-loader";
 import SectionHead from "./SectionHead";
 
@@ -19,9 +19,9 @@ export default function Works() {
     <section id="clinic" aria-labelledby="works-title" className="section bg-surface">
       <div className="container-x">
         <SectionHead
-          eyebrow="Клиника изнутри"
-          title="Чисто, светло и спокойно"
-          aside={<p className="max-w-[32ch] text-muted">Нажмите на фото, чтобы рассмотреть ближе.</p>}
+          eyebrow={t.sections.works.eyebrow}
+          title={t.sections.works.title}
+          aside={<p className="max-w-[32ch] text-muted">{t.sections.works.aside}</p>}
         />
         <Masonry
           items={items}

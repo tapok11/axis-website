@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import HeroTitle from "./HeroTitle";
 
 export default function Hero() {
@@ -47,7 +47,7 @@ export default function Hero() {
             </span>
             <span className="text-sm leading-snug">
               <span className="block font-semibold">{brand.license}</span>
-              <span className="text-muted">Цена фиксируется в договоре</span>
+              <span className="text-muted">{t.priceFixed}</span>
             </span>
           </figcaption>
         </figure>

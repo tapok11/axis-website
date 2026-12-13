@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { shop } from "@/content";
+import { shop, ui, fill } from "@/content";
 import { formatPrice, plural } from "@/lib/format";
 import { totals } from "@/lib/order";
 import ProductArt from "@/components/shop/ProductArt";
@@ -46,24 +46,24 @@ export default function CartDrawer() {
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <h2 id="cart-title" className="font-[family-name:var(--font-display)] text-2xl font-bold">
-            Корзина {t.count > 0 && <span className="font-sans text-base font-medium text-muted">· {t.count} {plural(t.count, ["товар", "товара", "товаров"])}</span>}
+            {ui.cart.title} {t.count > 0 && <span className="font-sans text-base font-medium text-muted">· {t.count} {plural(t.count, ui.itemForms)}</span>}
           </h2>
-          <button type="button" onClick={cart.close} className="grid size-11 place-items-center rounded-full border border-line text-xl" aria-label="Закрыть корзину">×</button>
+          <button type="button" onClick={cart.close} className="grid size-11 place-items-center rounded-full border border-line text-xl" aria-label={ui.cart.close}>×</button>
         </div>
 
         {t.rows.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
-            <p className="text-lg font-semibold">Пока пусто</p>
-            <p className="text-muted">Добавьте торт или пирожные из каталога — сумма посчитается здесь.</p>
-            <Link href="/#catalog" onClick={cart.close} className="btn-primary mt-2">Открыть каталог</Link>
+            <p className="text-lg font-semibold">{ui.cart.emptyTitle}</p>
+            <p className="text-muted">{ui.cart.emptyText}</p>
+            <Link href="/#catalog" onClick={cart.close} className="btn-primary mt-2">{ui.cart.openCatalog}</Link>
           </div>
         ) : (
           <>
             <div className="border-b border-line px-5 py-4">
               {t.toFree > 0 ? (
-                <p className="text-[15px]">До бесплатной доставки — <b>{formatPrice(t.toFree)}</b></p>
+                <p className="text-[15px]">{ui.cart.toFree}<b>{formatPrice(t.toFree)}</b></p>
               ) : (
-                <p className="text-[15px] font-semibold text-[var(--good)]">Доставка бесплатная 🎉</p>
+                <p className="text-[15px] font-semibold text-[var(--good)]">{ui.cart.freeDelivery}</p>
               )}
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-2" aria-hidden="true">
                 <div className="h-full rounded-full bg-accent transition-[width] duration-500" style={{ width: `${progress}%` }} />
@@ -76,7 +76,7 @@ export default function CartDrawer() {
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold leading-snug">{product.name}</p>
                     <p className="text-sm text-muted">{product.size} · {formatPrice(product.price)}</p>
-                    {product.preorder && <p className="text-sm text-accent">Под заказ, с завтрашнего дня</p>}
+                    {product.preorder && <p className="text-sm text-accent">{ui.cart.preorder}</p>}
                   </div>
                   <div className="flex flex-col items-end gap-2">
                     <QtyStepper id={product.id} qty={qty} name={product.name} small />
@@ -87,15 +87,15 @@ export default function CartDrawer() {
             </ul>
             <div className="border-t border-line px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))]">
               <p className="flex justify-between text-lg font-semibold">
-                <span>Товары</span>
+                <span>{ui.cart.items}</span>
                 <span className="tabular-nums">{formatPrice(t.subtotal)}</span>
               </p>
-              <p className="mt-1 text-sm text-muted">Доставка и время — на следующем шаге</p>
+              <p className="mt-1 text-sm text-muted">{ui.cart.nextStep}</p>
               {t.belowMin ? (
-                <p className="mt-4 rounded-2xl bg-accent-soft p-3 text-sm">Минимальный заказ — {formatPrice(shop.delivery.minOrder)}</p>
+                <p className="mt-4 rounded-2xl bg-accent-soft p-3 text-sm">{fill(ui.cart.minOrder, { price: formatPrice(shop.delivery.minOrder) })}</p>
               ) : (
                 <Link href="/checkout" onClick={cart.close} className="btn-primary mt-4 w-full min-h-14 text-base">
-                  Оформить заказ <span className="btn-arrow" aria-hidden="true">→</span>
+                  {ui.cart.checkout} <span className="btn-arrow" aria-hidden="true">→</span>
                 </Link>
               )}
             </div>
