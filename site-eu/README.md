@@ -19,6 +19,19 @@ Next.js 16, Tailwind 4, GSAP, Lenis. Тот же дизайн: тёмная те
 `POST /api/lead`: проверка на сервере (zod), ниша только из списка, ловушка для ботов, лимит 5 заявок за 10 минут с IP,
 уведомление владельцу в Telegram или WhatsApp (на русском), запись в Supabase (`supabase/migrations/0001_leads.sql`, есть колонка email).
 
+## Заявки на почту (Resend)
+
+Каждая заявка из формы #contact может приходить письмом. Пока ключи не заданы, сайт работает как раньше, письма просто не отправляются.
+
+Почта студии axis.webstudio.us@gmail.com уже вписана в код (src/lib/contacts.ts): её видят клиенты, и на неё же идут заявки.
+
+1. Зарегистрируйтесь на resend.com именно с axis.webstudio.us@gmail.com.
+2. В Resend откройте API Keys → Create API Key, скопируйте ключ (начинается с `re_`).
+3. В Vercel, проект site-eu → Settings → Environment Variables добавьте одну переменную `RESEND_API_KEY` с этим ключом.
+4. Deployments → ⋯ → Redeploy. Отправьте тестовую заявку — письмо придёт от onboarding@resend.dev, кнопка «Ответить» отвечает клиенту.
+
+Когда купите домен: подключите его в Resend (Domains), затем задайте `LEAD_EMAIL_FROM`, например `Axis Website <hello@ваш-домен>`. Тогда письма можно слать на любые адреса.
+
 ## Деплой на Vercel (второй проект)
 1. Vercel → Add New → Project → тот же репозиторий `axis-website`.
 2. Root Directory: `site-eu`. Framework: Next.js (определится сам).

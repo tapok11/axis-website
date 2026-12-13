@@ -31,7 +31,7 @@ export async function POST(req: Request) {
       ["Телефон", phone || "—"],
       ["Ниша", niche || "—"],
       ["Задача", comment || "—"],
-    ]);
+    ], { replyTo: email });
     return Response.json({ ok: true }, { status: 201 });
   } catch (e) {
     console.error("[lead]", e instanceof Error ? e.message : e);

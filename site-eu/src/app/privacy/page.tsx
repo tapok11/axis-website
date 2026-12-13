@@ -3,7 +3,7 @@ import Link from "next/link";
 import { market } from "@/config/markets";
 import { site } from "@/content";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
-import { contacts } from "@/lib/contacts";
+import { contacts, legalInfo } from "@/lib/contacts";
 
 export const metadata: Metadata = {
   title: site.seo.privacyTitle,
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
           <section aria-labelledby="p1">
             <h2 id="p1">1. Who is responsible (data controller)</h2>
             <p>
-              The data controller is <strong className="text-ink">{site.brand.name}</strong>. Contact details are listed in section 9 and in our{" "}
+              The data controller is <strong className="text-ink">{site.brand.name}</strong> ({legalInfo.owner}, {legalInfo.address}). Contact details are listed in section 9 and in our{" "}
               <Link href="/legal" className={link}>Legal Notice</Link>. We process personal data in accordance with {market.legal.privacyLawName}{" "}
               and, for visitors from the United Kingdom, the UK GDPR.
             </p>
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
             <ul>
               <li>website hosting (Vercel Inc.);</li>
               <li>if enabled, a database for inquiries (Supabase) and a rate-limiting service (Upstash);</li>
-              <li>a messaging service that notifies us of new inquiries (Telegram or WhatsApp).</li>
+              <li>services that notify us of new inquiries: email delivery (Resend) and messaging (Telegram or WhatsApp).</li>
             </ul>
             <p>
               Some of these providers may process data outside the EU/EEA. In that case the transfer is protected by an adequacy decision (such as the

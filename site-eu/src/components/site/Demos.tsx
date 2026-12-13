@@ -19,7 +19,19 @@ export default function Demos() {
           {site.demos.map((d, i) => (
             <article key={d.id} id={`demo-${d.id}`} aria-labelledby={`demo-${d.id}-title`} className="scroll-mt-28 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
               <Reveal className={i % 2 ? "lg:order-2" : ""}>
-                <DemoMockup kind={d.mockup} />
+                {(() => {
+                  // Картинка-превью тоже открывает демку (у салона — барбершоп, там запись работает полностью).
+                  // Для клавиатуры и экранных чтецов это дубль кнопки справа, поэтому скрыт от них.
+                  const main = d.links.find((l) => l.env === "barber") ?? d.links[0];
+                  const href = main && demoUrl(main.env);
+                  return href ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="block cursor-pointer transition-transform duration-300 hover:-translate-y-1">
+                      <DemoMockup kind={d.mockup} />
+                    </a>
+                  ) : (
+                    <DemoMockup kind={d.mockup} />
+                  );
+                })()}
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="flex items-center gap-3 text-sm font-semibold text-muted">
