@@ -60,7 +60,7 @@ export default function OrderThanks() {
           </div>
         )}
         <p className="mt-6 rounded-2xl bg-accent-soft p-4 text-sm">
-          Это демо: заказ проверен сервером, но никуда не отправлен. В рабочей версии он сразу приходит владельцу в WhatsApp или Telegram.
+          Это демо-магазин: заказ проверен сервером и сразу уходит владельцу в Telegram или WhatsApp, если они подключены.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/" className="btn-primary">На главную</Link>

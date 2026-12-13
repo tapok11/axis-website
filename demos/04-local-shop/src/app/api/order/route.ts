@@ -1,12 +1,14 @@
-import { availableSlots, totals } from "@/lib/order";
+import { formatPhone, formatPrice } from "@/lib/format";
+import { availableSlots, dayLabel, totals } from "@/lib/order";
+import { notifyOwner } from "@/lib/server/notify";
 import { clientIp, rateLimit } from "@/lib/server/rate-limit";
 import { fieldErrors, orderSchema, readJson } from "@/lib/server/validation";
 
 /**
  * POST /api/order — оформление заказа.
  * Сервер заново проверяет поля, наличие товара, доступность интервала и считает сумму по каталогу.
- * Демо-режим: заказ не сохраняется и никуда не отправляется. В рабочей версии — Supabase + сообщение
- * владельцу в WhatsApp или Telegram (ключи только в переменных окружения).
+ * Заказ уходит владельцу в Telegram или WhatsApp (NOTIFY_CHANNEL, ключи — только в переменных окружения).
+ * Без ключей заказ никуда не отправляется. В базу заказ пока не сохраняется (в рабочей версии — Supabase).
  */
 export async function POST(req: Request) {
   const rl = rateLimit(`order:${clientIp(req)}`, 8, 600);
@@ -31,6 +33,19 @@ export async function POST(req: Request) {
   if (!availableSlots(o.day, t.hasPreorder).includes(o.slot)) return Response.json({ error: "slot_taken" }, { status: 409 });
 
   const number = String(Math.floor(1000 + Math.random() * 9000));
+
+  // Ждём отправку: на Vercel функция может «уснуть» сразу после ответа. Ошибки внутри notifyOwner не ломают заказ.
+  await notifyOwner(`Новый заказ №${number}`, [
+    ["Состав", t.rows.map((r) => `${r.product.name} × ${r.qty}`).join(", ")],
+    ["Товары", formatPrice(t.subtotal)],
+    ["Доставка", o.method === "delivery" ? formatPrice(t.delivery) : "самовывоз"],
+    ["Итого", formatPrice(t.total)],
+    ["Имя", o.name],
+    ["Телефон", formatPhone(o.phone)],
+    ...(o.method === "delivery" ? ([["Адрес", o.address]] as [string, string][]) : []),
+    ["Когда", `${dayLabel(o.day)}, ${o.slot}`],
+    ...(o.comment ? ([["Комментарий", o.comment]] as [string, string][]) : []),
+  ]);
   return Response.json(
     {
       ok: true,
