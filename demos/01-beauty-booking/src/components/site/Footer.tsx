@@ -32,9 +32,9 @@ export default function Footer() {
             <p className="mb-4 text-xs font-semibold tracking-[0.18em] uppercase opacity-60">Связаться</p>
             <ul className="space-y-2.5">
               <li><a href={contacts.phoneHref} className="opacity-85 hover:opacity-100">{contacts.phone}</a></li>
-              <li><a href={contacts.whatsapp} target="_blank" rel="noopener noreferrer" className="opacity-85 hover:opacity-100">WhatsApp</a></li>
-              <li><a href={contacts.telegram} target="_blank" rel="noopener noreferrer" className="opacity-85 hover:opacity-100">Telegram</a></li>
-              <li><a href={contacts.instagram} target="_blank" rel="noopener noreferrer" className="opacity-85 hover:opacity-100">Instagram</a></li>
+              {contacts.whatsapp && <li><a href={contacts.whatsapp} target="_blank" rel="noopener noreferrer" className="opacity-85 hover:opacity-100">WhatsApp</a></li>}
+              {contacts.telegram && <li><a href={contacts.telegram} target="_blank" rel="noopener noreferrer" className="opacity-85 hover:opacity-100">Telegram</a></li>}
+              {contacts.instagram && <li><a href={contacts.instagram} target="_blank" rel="noopener noreferrer" className="opacity-85 hover:opacity-100">Instagram</a></li>}
             </ul>
           </div>
         </div>

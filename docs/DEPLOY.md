@@ -17,7 +17,7 @@
 ## Порядок
 1. Выложить проекты 1–4 и 6 (мини-магазин), скопировать их адреса вида `https://axis-salon.vercel.app`.
 2. В проекте 5 (Settings → Environment Variables) добавить:
-   - `DEMO_SALON_URL`, `DEMO_BARBER_URL`, `DEMO_CLINIC_URL`, `DEMO_AUTOPILOT_URL`, `DEMO_SHOP_URL` (пока пусто — на кнопке «Открыть магазин · скоро») (любой тип, можно Secret; старые имена с NEXT_PUBLIC_ тоже работают)
+   - `DEMO_SALON_URL`, `DEMO_BARBER_URL`, `DEMO_CLINIC_URL`, `DEMO_AUTOPILOT_URL`, `DEMO_SHOP_URL` (можно не задавать: по умолчанию https://04-local-shop.vercel.app) (любой тип, можно Secret; старые имена с NEXT_PUBLIC_ тоже работают)
    - **`NEXT_PUBLIC_CONTACT_WHATSAPP`** (цифры, 77001234567) и **`NEXT_PUBLIC_CONTACT_TELEGRAM`** (без @) — без них кнопки мессенджеров в нижней панели, у формы, в футере и в /privacy не показываются. По желанию `NEXT_PUBLIC_CONTACT_EMAIL` (для /privacy).
    - переменные с NEXT_PUBLIC_ вшиваются при сборке: после изменения нужен Redeploy.
    - в демке 4 (Автопилот) и в мини-магазине можно добавить `NEXT_PUBLIC_AXIS_URL` = адрес сайта 5 (ссылка «Сделано в Axis Website»).
