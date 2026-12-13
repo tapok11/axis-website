@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { studioInfo } from "@/data/demo";
+import { studioInfo, text } from "@/data/demo";
 import Overview from "./Overview";
 import Returns from "./Returns";
 import ReviewBot from "./ReviewBot";
@@ -10,10 +10,10 @@ import Toasts from "./Toasts";
 import { clientStatus, PanelProvider, usePanel } from "./store";
 
 const TABS = [
-  { id: "overview", label: "Обзор", icon: "◧" },
-  { id: "reviews", label: "Бот отзывов 2GIS", icon: "★" },
-  { id: "returns", label: "Возврат клиентов", icon: "↻" },
-  { id: "settings", label: "Настройки", icon: "⚙" },
+  { id: "overview", label: text.tabs.overview, icon: "◧" },
+  { id: "reviews", label: text.tabs.reviews, icon: "★" },
+  { id: "returns", label: text.tabs.returns, icon: "↻" },
+  { id: "settings", label: text.tabs.settings, icon: "⚙" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
@@ -52,12 +52,12 @@ function Shell() {
     <div className="min-h-dvh lg:grid lg:grid-cols-[260px_1fr]">
       <aside className="hidden border-r border-line bg-surface lg:flex lg:flex-col lg:p-5">
         <Brand />
-        <nav aria-label="Разделы панели" className="mt-8">
+        <nav aria-label={text.navLabel} className="mt-8">
           <TabList tab={tab} go={go} vertical />
         </nav>
         <div className="mt-auto rounded-2xl bg-surface-2 p-4 text-sm">
           <p className="font-semibold">{studioInfo.name}</p>
-          <p className="text-muted">Алматы · подключено к 2GIS</p>
+          <p className="text-muted">{text.brand.place}</p>
         </div>
       </aside>
 
@@ -69,11 +69,11 @@ function Shell() {
             </div>
             <h1 className="hidden text-xl font-semibold tracking-[-0.02em] lg:block">{current.label}</h1>
             <div className="flex items-center gap-2">
-              <span className="rounded-full border border-dashed border-line px-3 py-1 text-xs font-semibold text-muted">Демо-данные</span>
+              <span className="rounded-full border border-dashed border-line px-3 py-1 text-xs font-semibold text-muted">{text.demoBadge}</span>
               <ActivePill />
             </div>
           </div>
-          <nav aria-label="Разделы панели" className="overflow-x-auto px-4 pb-3 lg:hidden">
+          <nav aria-label={text.navLabel} className="overflow-x-auto px-4 pb-3 lg:hidden">
             <TabList tab={tab} go={go} />
           </nav>
         </header>
@@ -85,11 +85,11 @@ function Shell() {
           {tab === "returns" && <Returns />}
           {tab === "settings" && <Settings />}
           <footer className="mt-10 flex flex-wrap justify-between gap-3 border-t border-line pt-5 text-sm text-muted">
-            <span>Демо-версия. Клиенты и цифры вымышлены, сообщения никуда не отправляются.</span>
+            <span>{text.footerNote}</span>
             <span className="flex gap-4">
-              <a className="underline-offset-4 hover:underline" href="/privacy">Конфиденциальность</a>
+              <a className="underline-offset-4 hover:underline" href="/privacy">{text.privacyLink}</a>
               {process.env.NEXT_PUBLIC_AXIS_URL && (
-                <a className="underline-offset-4 hover:underline" href={process.env.NEXT_PUBLIC_AXIS_URL}>Сделано в Axis Website</a>
+                <a className="underline-offset-4 hover:underline" href={process.env.NEXT_PUBLIC_AXIS_URL}>{text.madeBy}</a>
               )}
             </span>
           </footer>
@@ -104,8 +104,8 @@ function Brand() {
     <a href="#overview" className="flex items-center gap-2.5">
       <span aria-hidden="true" className="grid size-9 place-items-center rounded-xl bg-accent text-lg font-bold text-accent-ink">A</span>
       <span className="leading-tight">
-        <span className="block font-semibold tracking-[-0.02em]">Axis Автопилот</span>
-        <span className="block text-xs text-muted">отзывы и возврат клиентов</span>
+        <span className="block font-semibold tracking-[-0.02em]">{text.brand.name}</span>
+        <span className="block text-xs text-muted">{text.brand.sub}</span>
       </span>
     </a>
   );
@@ -152,7 +152,7 @@ function ActivePill() {
         <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--good)] opacity-60 motion-reduce:hidden" />
         <span className="relative inline-flex size-2 rounded-full bg-[var(--good)]" />
       </span>
-      Автопилот включён
+      {text.activePill}
     </span>
   );
 }

@@ -1,4 +1,4 @@
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import SectionHead from "./SectionHead";
 import Reveal from "./Reveal";
 
@@ -8,9 +8,9 @@ export default function Doctors() {
     <section id="doctors" aria-labelledby="doctors-title" className="section">
       <div className="container-x">
         <SectionHead
-          eyebrow="Врачи"
-          title="Каждый врач — в своей специализации"
-          aside={<p className="max-w-[36ch] text-muted">Демо-профили. Для реальной клиники сюда добавляются фото врачей, дипломы и сертификаты.</p>}
+          eyebrow={t.sections.doctors.eyebrow}
+          title={t.sections.doctors.title}
+          aside={<p className="max-w-[36ch] text-muted">{t.sections.doctors.aside}</p>}
         />
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {studio.doctors.map((d, i) => (
@@ -24,8 +24,8 @@ export default function Doctors() {
                   <p className="text-sm font-medium text-accent">{d.role}</p>
                 </div>
                 <dl className="mt-auto space-y-1 border-t border-line pt-4 text-sm">
-                  <div className="flex justify-between gap-3"><dt className="text-muted">Опыт</dt><dd className="font-medium">{d.experience.replace("Стаж ", "")}</dd></div>
-                  <div><dt className="sr-only">Направление</dt><dd className="text-muted">{d.focus}</dd></div>
+                  <div className="flex justify-between gap-3"><dt className="text-muted">{t.sections.doctors.experience}</dt><dd className="font-medium">{d.experience.replace("Стаж ", "")}</dd></div>
+                  <div><dt className="sr-only">{t.sections.doctors.focus}</dt><dd className="text-muted">{d.focus}</dd></div>
                 </dl>
               </Reveal>
             </li>

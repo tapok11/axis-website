@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import { formatPrice } from "@/lib/format";
 import SectionHead from "./SectionHead";
 import Reveal from "./Reveal";
@@ -8,7 +8,7 @@ export default function ServicesGrid() {
   return (
     <section id="services" aria-labelledby="services-title" className="section">
       <div className="container-x">
-        <SectionHead eyebrow="Услуги и цены" title="Всё для здоровой улыбки в одной клинике" />
+        <SectionHead eyebrow={t.sections.services.eyebrow} title={t.sections.services.title} />
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {studio.services.map((s, i) => (
             <li key={s.id}>
@@ -20,8 +20,8 @@ export default function ServicesGrid() {
                 <div className="flex items-end justify-between gap-4">
                   <p className="text-lg font-semibold">{formatPrice(s.priceFrom)}</p>
                   {s.calcId && (
-                    <Link href={`/calculator?t=${s.calcId}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent" aria-label={`Рассчитать: ${s.name}`}>
-                      Рассчитать <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                    <Link href={`/calculator?t=${s.calcId}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent" aria-label={`${t.sections.services.calc}: ${s.name}`}>
+                      {t.sections.services.calc} <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
                     </Link>
                   )}
                 </div>

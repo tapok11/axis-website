@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 
 export default function Footer() {
   const { contacts, brand, nav, ui } = studio;
@@ -10,8 +10,8 @@ export default function Footer() {
           {brand.shortName}
         </p>
         <div className="mt-12 grid gap-10 border-t border-white/15 pt-10 text-sm md:grid-cols-3">
-          <nav aria-label="Навигация в подвале">
-            <p className="mb-4 text-xs font-semibold tracking-[0.18em] uppercase opacity-60">Разделы</p>
+          <nav aria-label={t.navFooter}>
+            <p className="mb-4 text-xs font-semibold tracking-[0.18em] uppercase opacity-60">{t.footer.sections}</p>
             <ul className="space-y-2.5">
               {nav.map((n) => (
                 <li key={n.href}>
@@ -19,17 +19,17 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/booking" className="opacity-85 hover:opacity-100">Онлайн-запись</Link>
+                <Link href="/booking" className="opacity-85 hover:opacity-100">{t.footer.booking}</Link>
               </li>
             </ul>
           </nav>
           <div>
-            <p className="mb-4 text-xs font-semibold tracking-[0.18em] uppercase opacity-60">Часы работы</p>
+            <p className="mb-4 text-xs font-semibold tracking-[0.18em] uppercase opacity-60">{t.footer.hours}</p>
             <p className="opacity-85">{contacts.hours}</p>
             <p className="mt-2 opacity-85">{contacts.address}</p>
           </div>
           <div>
-            <p className="mb-4 text-xs font-semibold tracking-[0.18em] uppercase opacity-60">Связаться</p>
+            <p className="mb-4 text-xs font-semibold tracking-[0.18em] uppercase opacity-60">{t.footer.contact}</p>
             <ul className="space-y-2.5">
               <li><a href={contacts.phoneHref} className="opacity-85 hover:opacity-100">{contacts.phone}</a></li>
               {contacts.whatsapp && <li><a href={contacts.whatsapp} target="_blank" rel="noopener noreferrer" className="opacity-85 hover:opacity-100">WhatsApp</a></li>}
@@ -41,7 +41,7 @@ export default function Footer() {
         <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs opacity-60 md:flex-row md:justify-between">
           <p>© {brand.name}. {brand.demoNote}</p>
           <p className="flex gap-4">
-            <Link href="/privacy" className="hover:opacity-100">Политика конфиденциальности</Link>
+            <Link href="/privacy" className="hover:opacity-100">{t.footer.privacy}</Link>
             <span>{ui.madeBy}</span>
           </p>
         </div>

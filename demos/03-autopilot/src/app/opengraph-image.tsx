@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
+import { text } from "@/data/demo";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Axis Автопилот: отзывы в 2GIS и возврат клиентов";
+export const alt = text.meta.ogAlt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -19,12 +20,12 @@ export default async function OgImage() {
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 640 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 30, fontFamily: "Bold" }}>
             <div style={{ display: "flex", width: 56, height: 56, borderRadius: 16, background: "#4b3bc9", color: "#fff", alignItems: "center", justifyContent: "center" }}>A</div>
-            Axis Автопилот
+            {text.brand.name}
           </div>
           <div style={{ display: "flex", fontFamily: "Bold", fontSize: 76, lineHeight: 1.02, letterSpacing: -3 }}>
-            Отзывы в 2GIS и клиенты, которые возвращаются
+            {text.meta.ogTitle}
           </div>
-          <div style={{ display: "flex", fontSize: 28, color: "#5d5b6b" }}>Для салонов, барбершопов и клиник · Казахстан</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#5d5b6b" }}>{text.meta.ogSubtitle}</div>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", gap: 14, marginLeft: "auto", height: "100%", paddingTop: 120 }}>
           {bars.map((v, i) => (

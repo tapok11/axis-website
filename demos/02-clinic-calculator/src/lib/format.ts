@@ -1,4 +1,5 @@
 import { market } from "@/config/markets";
+import { t } from "@/content";
 
 const money = new Intl.NumberFormat(market.locale, {
   style: "currency",
@@ -14,8 +15,7 @@ export function formatPrice(value: number, from = true): string {
 export function formatDuration(min: number): string {
   const h = Math.floor(min / 60);
   const m = min % 60;
-  const hoursShort = "ч";
-  const minutesShort = "мин";
+  const { hoursShort, minutesShort } = t;
   if (h && m) return `${h} ${hoursShort} ${m} ${minutesShort}`;
   if (h) return `${h} ${hoursShort}`;
   return `${m} ${minutesShort}`;

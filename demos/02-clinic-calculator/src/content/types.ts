@@ -85,6 +85,9 @@ export interface ClinicContent {
     /** Разброс итоговой цены, ± доля (0.1 = ±10 %) */
     spread: number;
     installmentMonths: number;
+    /** Шаг округления итоговой цены (по умолчанию 1000) и платежа в месяц (по умолчанию 100) */
+    roundStep?: number;
+    monthlyStep?: number;
     treatments: CalcTreatment[];
   };
   trust: { title: string; text: string }[];
@@ -111,4 +114,65 @@ export interface ClinicContent {
     pricesNote: string;
     madeBy: string;
   };
+}
+
+/**
+ * Общие надписи интерфейса (одни на рынок).
+ * В privacy можно использовать подстановки {brand}, {address}, {law}, {phone}.
+ */
+export interface UiText {
+  skipLink: string;
+  navMain: string;
+  navMobile: string;
+  navFooter: string;
+  breadcrumbs: string;
+  toHome: string;
+  logoHome: string;
+  honeypot: string;
+  consentJoin: string;
+  hoursShort: string;
+  minutesShort: string;
+  priceFixed: string;
+  sections: {
+    services: { eyebrow: string; title: string; calc: string };
+    how: { eyebrow: string; title: string };
+    trust: { eyebrow: string; title: string };
+    doctors: { eyebrow: string; title: string; aside: string; experience: string; focus: string };
+    works: { eyebrow: string; title: string; aside: string };
+    faq: { eyebrow: string; title: string };
+    lead: { eyebrow: string };
+    contacts: { eyebrow: string; title: string; address: string; howToFind: string; hours: string; phone: string };
+  };
+  footer: { sections: string; calculator: string; hours: string; contact: string; privacy: string };
+  call: string;
+  mapTitle: string;
+  mapShow: string;
+  errors: { name: string; phone: string; consent: string };
+  sending: string;
+  calc: {
+    pageCrumb: string;
+    pageTitle: string;
+    what: string;
+    less: string;
+    more: string;
+    perUnit: string;
+    extras: string;
+    approx: string;
+    planShort: string;
+    estimate: string;
+    installment: string;
+    quantity: string;
+    duration: string;
+    formTitle: string;
+    submit: string;
+  };
+  thanks: { metaDescription: string; crumb: string; title: string; textBefore: string; textStrong: string; textAfter: string; next: string };
+  notFound: { metaDescription: string; title: string; text: string };
+  privacy: {
+    metaDescription: string;
+    title: string;
+    note: string;
+    sections: { h: string; p?: string; list?: string[] }[];
+  };
+  apiErrors: Record<"rate_limited" | "validation" | "bad_calc" | "server_error" | "network", string>;
 }

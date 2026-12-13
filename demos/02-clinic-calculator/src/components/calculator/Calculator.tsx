@@ -3,7 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { gsap } from "gsap";
-import { studio } from "@/content";
+import { studio, t as ui, fill } from "@/content";
+
+const STEP = studio.calculator.roundStep ?? 1000;
 import { calculate, findTreatment } from "@/lib/calculator";
 import { formatPrice, isPhoneComplete } from "@/lib/format";
 import { ERROR_TEXT, postJson } from "@/lib/api";
@@ -25,7 +27,7 @@ function AnimatedPrice({ value }: { value: number }) {
       duration: reduce ? 0 : 0.6,
       ease: "power3.out",
       onUpdate: () => {
-        el.textContent = formatPrice(Math.round(state.v / 1000) * 1000, false);
+        el.textContent = formatPrice(Math.round(state.v / STEP) * STEP, false);
       },
     });
     current.current = value;
@@ -73,9 +75,9 @@ export default function Calculator({ headingId = "calc-title" }: { headingId?: s
   async function submit(e: FormEvent) {
     e.preventDefault();
     const next: Record<string, string> = {};
-    if (name.trim().length < 2) next.name = "Укажите имя — минимум 2 буквы";
-    if (!isPhoneComplete(phone)) next.phone = "Проверьте номер телефона";
-    if (!consent) next.consent = "Нужно согласие на обработку данных";
+    if (name.trim().length < 2) next.name = ui.errors.name;
+    if (!isPhoneComplete(phone)) next.phone = ui.errors.phone;
+    if (!consent) next.consent = ui.errors.consent;
     setErrors(next);
     setFormError("");
     if (Object.keys(next).length) return;
@@ -100,7 +102,7 @@ export default function Calculator({ headingId = "calc-title" }: { headingId?: s
         <h2 id={headingId} className="h-display text-3xl md:text-4xl">{calculator.title}</h2>
 
         <fieldset className="mt-7">
-          <legend className="label mb-3">Что нужно сделать?</legend>
+          <legend className="label mb-3">{ui.calc.what}</legend>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {calculator.treatments.map((x) => (
               <button
@@ -123,7 +125,7 @@ export default function Calculator({ headingId = "calc-title" }: { headingId?: s
           <div className="mt-7">
             <label htmlFor="calc-units" className="label">{t.unitLabel}</label>
             <div className="flex items-center gap-4">
-              <button type="button" aria-label="Меньше" onClick={() => setUnits((u) => Math.max(1, u - 1))} className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line text-xl hover:bg-surface-2">−</button>
+              <button type="button" aria-label={ui.calc.less} onClick={() => setUnits((u) => Math.max(1, u - 1))} className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line text-xl hover:bg-surface-2">−</button>
               <input
                 id="calc-units"
                 type="range"
@@ -134,7 +136,7 @@ export default function Calculator({ headingId = "calc-title" }: { headingId?: s
                 className="h-2 w-full cursor-pointer accent-[var(--accent)]"
                 aria-valuetext={`${units}`}
               />
-              <button type="button" aria-label="Больше" onClick={() => setUnits((u) => Math.min(t.unitMax, u + 1))} className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line text-xl hover:bg-surface-2">+</button>
+              <button type="button" aria-label={ui.calc.more} onClick={() => setUnits((u) => Math.min(t.unitMax, u + 1))} className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line text-xl hover:bg-surface-2">+</button>
               <output htmlFor="calc-units" className="h-display w-10 shrink-0 text-center text-3xl tabular-nums">{units}</output>
             </div>
           </div>
@@ -159,7 +161,7 @@ export default function Calculator({ headingId = "calc-title" }: { headingId?: s
                 </span>
                 <span className="shrink-0 text-sm font-semibold whitespace-nowrap">
                   {formatPrice(o.price, false)}
-                  {t.unitLabel && <span className="font-normal text-muted"> /зуб</span>}
+                  {t.unitLabel && <span className="font-normal text-muted">{ui.calc.perUnit}</span>}
                 </span>
               </label>
             ))}
@@ -168,7 +170,7 @@ export default function Calculator({ headingId = "calc-title" }: { headingId?: s
 
         {t.addons.length > 0 && (
           <fieldset className="mt-7">
-            <legend className="label mb-3">Дополнительно</legend>
+            <legend className="label mb-3">{ui.calc.extras}</legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {t.addons.map((a) => (
                 <label
@@ -182,7 +184,7 @@ export default function Calculator({ headingId = "calc-title" }: { headingId?: s
                     <span className="block font-semibold">{a.label}</span>
                     <span className="text-muted">
                       {a.note ? `${a.note} · ` : ""}+{formatPrice(a.price, false)}
-                      {a.perUnit && t.unitLabel ? " /зуб" : ""}
+                      {a.perUnit && t.unitLabel ? ui.calc.perUnit : ""}
                     </span>
                   </span>
                 </label>
@@ -195,10 +197,10 @@ export default function Calculator({ headingId = "calc-title" }: { headingId?: s
         {result && (
           <div className="sticky bottom-3 z-10 mt-6 flex items-center justify-between gap-3 rounded-2xl bg-dark p-3 pl-4 text-dark-ink shadow-[0_16px_40px_-16px_rgb(0_0_0/0.5)] lg:hidden">
             <span className="text-sm leading-tight">
-              <span className="block text-xs opacity-70">Примерно</span>
+              <span className="block text-xs opacity-70">{ui.calc.approx}</span>
               <span className="font-semibold tabular-nums">{formatPrice(result.min, false)} – {formatPrice(result.max, false)}</span>
             </span>
-            <a href={`#${headingId}-result`} className="btn-primary min-h-11 shrink-0 px-4 text-sm">План лечения</a>
+            <a href={`#${headingId}-result`} className="btn-primary min-h-11 shrink-0 px-4 text-sm">{ui.calc.planShort}</a>
           </div>
         )}
       </div>
@@ -207,7 +209,7 @@ export default function Calculator({ headingId = "calc-title" }: { headingId?: s
       <div id={`${headingId}-result`} className="scroll-mt-24 lg:sticky lg:top-24">
         <div className="overflow-hidden rounded-3xl bg-dark text-dark-ink">
           <div className="p-6 md:p-8" aria-live="polite">
-            <p className="text-sm opacity-70">Примерная стоимость · {t.name}</p>
+            <p className="text-sm opacity-70">{ui.calc.estimate} · {t.name}</p>
             {result && (
               <>
                 <p className="h-display mt-2 text-4xl tabular-nums md:text-5xl">
@@ -216,13 +218,13 @@ export default function Calculator({ headingId = "calc-title" }: { headingId?: s
                   <AnimatedPrice value={result.max} />
                 </p>
                 <p className="mt-3 inline-flex rounded-full bg-white/10 px-3 py-1.5 text-sm">
-                  в рассрочку от {formatPrice(result.monthly, false)} / мес · {calculator.installmentMonths} мес
+                  {fill(ui.calc.installment, { monthly: formatPrice(result.monthly, false), months: String(calculator.installmentMonths) })}
                 </p>
                 <dl className="mt-6 space-y-2 border-t border-white/15 pt-5 text-sm">
                   <div className="flex justify-between gap-4"><dt className="opacity-70">{t.optionLabel}</dt><dd className="text-right font-medium">{result.optionLabel}</dd></div>
-                  {t.unitLabel && <div className="flex justify-between gap-4"><dt className="opacity-70">Количество</dt><dd className="font-medium">{result.units}</dd></div>}
-                  {result.addons.length > 0 && <div className="flex justify-between gap-4"><dt className="opacity-70">Дополнительно</dt><dd className="text-right font-medium">{result.addons.join(", ")}</dd></div>}
-                  <div className="flex justify-between gap-4"><dt className="opacity-70">Срок</dt><dd className="font-medium">{t.duration}</dd></div>
+                  {t.unitLabel && <div className="flex justify-between gap-4"><dt className="opacity-70">{ui.calc.quantity}</dt><dd className="font-medium">{result.units}</dd></div>}
+                  {result.addons.length > 0 && <div className="flex justify-between gap-4"><dt className="opacity-70">{ui.calc.extras}</dt><dd className="text-right font-medium">{result.addons.join(", ")}</dd></div>}
+                  <div className="flex justify-between gap-4"><dt className="opacity-70">{ui.calc.duration}</dt><dd className="font-medium">{t.duration}</dd></div>
                 </dl>
               </>
             )}
@@ -231,7 +233,7 @@ export default function Calculator({ headingId = "calc-title" }: { headingId?: s
 
           <form onSubmit={submit} noValidate className="relative flex flex-col gap-4 bg-surface p-6 text-ink md:p-8">
             <Honeypot value={trap} onChange={setTrap} />
-            <p className="font-semibold">Получите точный план лечения бесплатно</p>
+            <p className="font-semibold">{ui.calc.formTitle}</p>
             <div>
               <label htmlFor="calc-name" className="label">{leadForm.nameLabel}</label>
               <input id="calc-name" autoComplete="given-name" maxLength={50} value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!errors.name || undefined} aria-describedby={errors.name ? "calc-name-err" : undefined} className="field" />
@@ -248,7 +250,7 @@ export default function Calculator({ headingId = "calc-title" }: { headingId?: s
             </div>
             {formError && <p role="alert" className="rounded-2xl bg-accent-soft p-4 text-sm font-medium">{formError}</p>}
             <button type="submit" disabled={sending} className="btn-primary min-h-14 text-base disabled:opacity-60">
-              {sending ? "Отправляем…" : "Получить план лечения"}
+              {sending ? ui.sending : ui.calc.submit}
             </button>
             <p className="text-center text-sm text-muted">{leadForm.responsePromise}</p>
           </form>

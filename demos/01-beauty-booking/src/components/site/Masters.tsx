@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import TiltedCard from "@/components/react-bits/TiltedCard/TiltedCard";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import imageLoader from "@/lib/image-loader";
 import SectionHead from "./SectionHead";
 
@@ -11,9 +11,9 @@ export default function Masters() {
     <section id="masters" aria-labelledby="masters-title" className="section">
       <div className="container-x">
         <SectionHead
-          eyebrow="Мастера"
-          title="Выберите своего мастера"
-          aside={<p className="max-w-[36ch] text-muted">На фото — примеры работ по направлению мастера. Запишитесь к конкретному мастеру или к любому свободному.</p>}
+          eyebrow={t.sections.masters.eyebrow}
+          title={t.sections.masters.title}
+          aside={<p className="max-w-[36ch] text-muted">{t.sections.masters.aside}</p>}
         />
         <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {studio.masters.map((m) => (
@@ -40,7 +40,7 @@ export default function Masters() {
                 </div>
               </div>
               <Link href={`/booking?master=${m.id}`} className="btn-ghost mt-4 min-h-11 self-start text-sm">
-                Записаться к мастеру
+                {t.sections.masters.bookWith}
               </Link>
             </li>
           ))}

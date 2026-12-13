@@ -126,3 +126,77 @@ export interface StudioContent {
     madeBy: string;
   };
 }
+
+/**
+ * Общие надписи интерфейса (одни на рынок, для салона и барбершопа).
+ * В privacy можно использовать подстановки {brand}, {address}, {law}, {phone}.
+ */
+export interface UiText {
+  skipLink: string;
+  navMain: string;
+  navMobile: string;
+  navFooter: string;
+  breadcrumbs: string;
+  toHome: string;
+  logoHome: string;
+  honeypot: string;
+  consentJoin: string;
+  sections: {
+    services: { eyebrow: string; title: string; tabsLabel: string };
+    how: { eyebrow: string; title: string };
+    masters: { eyebrow: string; title: string; aside: string; bookWith: string };
+    works: { eyebrow: string; title: string; aside: string };
+    why: { eyebrow: string; title: string };
+    faq: { eyebrow: string; title: string };
+    lead: { eyebrow: string };
+    contacts: { eyebrow: string; title: string; address: string; howToFind: string; hours: string; phone: string };
+  };
+  footer: { sections: string; booking: string; hours: string; contact: string; privacy: string };
+  call: string;
+  mapTitle: string;
+  mapShow: string;
+  errors: { name: string; phone: string; consent: string };
+  sending: string;
+  booking: {
+    pageTitle: string;
+    chooseService: string;
+    chooseMaster: string;
+    chooseTime: string;
+    dateLabel: string;
+    today: string;
+    loadingSlots: string;
+    slotsError: string;
+    retry: string;
+    contactTitle: string;
+    sending: string;
+    summary: string;
+    service: string;
+    master: string;
+    dateTime: string;
+    price: string;
+    done: string;
+  };
+  bookingThanks: {
+    metaTitle: string;
+    metaDescription: string;
+    titleNamed: string;
+    title: string;
+    service: string;
+    master: string;
+    when: string;
+    where: string;
+    detailsSoon: string;
+    waiting: string;
+    addToCalendar: string;
+    calendarDescription: string;
+  };
+  thanks: { metaDescription: string; crumb: string; title: string; textBefore: string; textStrong: string; textAfter: string; noWait: string };
+  notFound: { metaDescription: string; title: string; text: string };
+  privacy: {
+    metaDescription: string;
+    title: string;
+    note: string;
+    sections: { h: string; p?: string; list?: string[] }[];
+  };
+  apiErrors: { slot_taken: string; rate_limited: string; validation: string; server_error: string; network: string };
+}

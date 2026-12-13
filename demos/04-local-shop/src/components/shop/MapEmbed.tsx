@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { market } from "@/config/markets";
-import { shop } from "@/content";
+import { shop, ui } from "@/content";
 import { mapEmbedUrl } from "@/lib/maps";
 
 /** Карта грузится по нажатию: страница остаётся быстрой, сторонние скрипты не тянутся без нужды. */
 export default function MapEmbed() {
   const [show, setShow] = useState(false);
   if (show)
-    return <iframe title={`Карта: ${shop.contacts.address}`} src={mapEmbedUrl()} className="h-full min-h-[320px] w-full rounded-3xl border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />;
+    return <iframe title={`${ui.mapTitle}: ${shop.contacts.address}`} src={mapEmbedUrl()} className="h-full min-h-[320px] w-full rounded-3xl border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />;
   return (
     <button type="button" onClick={() => setShow(true)} className="group relative flex h-full min-h-[320px] w-full items-center justify-center overflow-hidden rounded-3xl border border-line bg-surface-2">
       <svg className="absolute inset-0 h-full w-full opacity-70" aria-hidden="true">
@@ -29,7 +29,7 @@ export default function MapEmbed() {
             <circle cx="12" cy="9.5" r="2.5" stroke="currentColor" strokeWidth="1.8" />
           </svg>
         </span>
-        <span className="rounded-full bg-bg px-4 py-2 text-sm font-semibold shadow-sm">Показать карту {market.map.provider === "2gis" ? "2GIS" : "Google"}</span>
+        <span className="rounded-full bg-bg px-4 py-2 text-sm font-semibold shadow-sm">{ui.mapShow} {market.map.provider === "2gis" ? "2GIS" : "Google"}</span>
       </span>
     </button>
   );

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { shop } from "@/content";
+import { shop, ui } from "@/content";
 import OrderThanks from "@/components/cart/OrderThanks";
 
 export const metadata: Metadata = {
   title: shop.seo.thanksTitle,
-  description: "Заказ оформлен. Мы подтвердим его сообщением в WhatsApp.",
+  description: ui.thanks.metaDescription,
   robots: { index: false },
 };
 

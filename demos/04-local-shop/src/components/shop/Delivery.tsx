@@ -1,22 +1,23 @@
 import { market } from "@/config/markets";
-import { shop } from "@/content";
+import { shop, ui, fill } from "@/content";
 import { formatPrice } from "@/lib/format";
 import { mapOpenUrl, mapRouteUrl } from "@/lib/maps";
 import MapEmbed from "./MapEmbed";
 
 export default function Delivery() {
+  const D = ui.sections.delivery;
   const { delivery, contacts } = shop;
   const cards = [
-    { title: "Доставка по району", text: `${delivery.zones}. ${formatPrice(delivery.fee)}, бесплатно от ${formatPrice(delivery.freeFrom)}.` },
-    { title: "Самовывоз", text: `${contacts.hours}. Заказ соберём к выбранному времени, ждать не придётся.` },
-    { title: "Интервалы по 2 часа", text: `С 10:00 до 20:00. На сегодня — если до интервала больше ${delivery.leadHours} часов, торты — с завтрашнего дня.` },
+    { title: D.zoneTitle, text: fill(D.zoneText, { zones: delivery.zones, fee: formatPrice(delivery.fee), free: formatPrice(delivery.freeFrom) }) },
+    { title: D.pickupTitle, text: fill(D.pickupText, { hours: contacts.hours }) },
+    { title: D.slotsTitle, text: fill(D.slotsText, { n: delivery.leadHours }) },
   ];
   return (
     <section id="delivery" aria-labelledby="delivery-title" className="section">
       <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p className="eyebrow mb-3">Доставка и самовывоз</p>
-          <h2 id="delivery-title" className="h-section">Привезём к нужному часу или соберём к вашему приходу</h2>
+          <p className="eyebrow mb-3">{D.eyebrow}</p>
+          <h2 id="delivery-title" className="h-section">{D.title}</h2>
           <ul className="mt-8 space-y-3">
             {cards.map((c) => (
               <li key={c.title} className="rounded-3xl border border-line bg-surface p-5">

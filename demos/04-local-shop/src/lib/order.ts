@@ -1,5 +1,5 @@
 import { market } from "@/config/markets";
-import { shop } from "@/content";
+import { shop, ui } from "@/content";
 import type { Product } from "@/content";
 
 /**
@@ -47,7 +47,7 @@ export function dayLabel(offset: number, now = new Date()) {
   const { y, m, d } = localNow(now);
   const date = new Date(Date.UTC(y, m - 1, d + offset, 12));
   const text = new Intl.DateTimeFormat(market.locale, { day: "numeric", month: "long", timeZone: "UTC" }).format(date);
-  return `${["Сегодня", "Завтра", "Послезавтра"][offset]}, ${text}`;
+  return `${ui.days[offset]}, ${text}`;
 }
 
 /** Какие интервалы доступны в этот день. Сегодня — только за leadHours до начала и без тортов под заказ. */

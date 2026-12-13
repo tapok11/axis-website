@@ -45,15 +45,15 @@ export function calculate(input: CalcInput): CalcResult | null {
   let total = option.price * units;
   for (const a of addons) total += a!.perUnit ? a!.price * units : a!.price;
 
-  const { spread, installmentMonths } = studio.calculator;
+  const { spread, installmentMonths, roundStep = 1000, monthlyStep = 100 } = studio.calculator;
   return {
     treatment: t,
     optionLabel: option.label,
     units,
     addons: addons.map((a) => a!.label),
     total,
-    min: round(total * (1 - spread)),
-    max: round(total * (1 + spread)),
-    monthly: round(total / installmentMonths, 100),
+    min: round(total * (1 - spread), roundStep),
+    max: round(total * (1 + spread), roundStep),
+    monthly: round(total / installmentMonths, monthlyStep),
   };
 }

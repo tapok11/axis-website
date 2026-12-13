@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope, Oswald } from "next/font/google";
 import "./globals.css";
 import { market } from "@/config/markets";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="#main"
           className="sr-only z-[100] rounded-full bg-accent px-4 py-2 text-accent-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
-          Перейти к содержимому
+          {t.skipLink}
         </a>
         <SmoothScroll />
         <Header />

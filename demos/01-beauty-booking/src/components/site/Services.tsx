@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import { formatDuration, formatPrice } from "@/lib/format";
 import SectionHead from "./SectionHead";
 
@@ -14,9 +14,9 @@ export default function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className="section">
       <div className="container-x">
-        <SectionHead eyebrow="Услуги и цены" title="Выберите, с чего начнём" />
+        <SectionHead eyebrow={t.sections.services.eyebrow} title={t.sections.services.title} />
 
-        <div role="tablist" aria-label="Категории услуг" className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0">
+        <div role="tablist" aria-label={t.sections.services.tabsLabel} className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0">
           {categories.map((c) => (
             <button
               key={c.id}

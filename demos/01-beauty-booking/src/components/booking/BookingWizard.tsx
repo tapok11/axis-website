@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, type CSSProperties, type FormEvent } from "react";
 import Stepper, { Step } from "@/components/react-bits/Stepper/Stepper";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import { formatDuration, formatPrice, formatTime, isPhoneComplete } from "@/lib/format";
 import { BOOKING_STORAGE_KEY, ERROR_TEXT, postJson, type BookingSummary } from "@/lib/booking";
 import { HORIZON_DAYS, mastersFor, type Slot } from "@/lib/schedule";
@@ -126,9 +126,9 @@ export default function BookingWizard() {
   async function submit(e: FormEvent) {
     e.preventDefault();
     const next: Record<string, string> = {};
-    if (name.trim().length < 2) next.name = "Укажите имя — минимум 2 буквы";
-    if (!isPhoneComplete(phone)) next.phone = "Проверьте номер телефона";
-    if (!consent) next.consent = "Нужно согласие на обработку данных";
+    if (name.trim().length < 2) next.name = t.errors.name;
+    if (!isPhoneComplete(phone)) next.phone = t.errors.phone;
+    if (!consent) next.consent = t.errors.consent;
     setErrors(next);
     setFormError("");
     if (Object.keys(next).length || !service || !slot || !masterId || !day) return;
@@ -166,9 +166,9 @@ export default function BookingWizard() {
     if (code === "validation" && data.fields) {
       const f = data.fields as Record<string, string>;
       setErrors({
-        ...(f.name && { name: "Укажите имя — минимум 2 буквы" }),
-        ...(f.phone && { phone: "Проверьте номер телефона" }),
-        ...(f.consent && { consent: "Нужно согласие на обработку данных" }),
+        ...(f.name && { name: t.errors.name }),
+        ...(f.phone && { phone: t.errors.phone }),
+        ...(f.consent && { consent: t.errors.consent }),
       });
     }
     setFormError(ERROR_TEXT[code] ?? ERROR_TEXT.server_error);
@@ -203,7 +203,7 @@ export default function BookingWizard() {
       >
         {/* Шаг 1 — услуга */}
         <Step title={booking.steps[0].title} description={booking.steps[0].description}>
-          <h2 className="h-display mb-6 text-4xl">Выберите услугу</h2>
+          <h2 className="h-display mb-6 text-4xl">{t.booking.chooseService}</h2>
           {categories.map((c) => {
             const list = visibleServices.filter((s) => s.categoryId === c.id);
             if (!list.length) return null;
@@ -236,7 +236,7 @@ export default function BookingWizard() {
 
         {/* Шаг 2 — мастер */}
         <Step title={booking.steps[1].title} description={booking.steps[1].description}>
-          <h2 className="h-display mb-6 text-4xl">Выберите мастера</h2>
+          <h2 className="h-display mb-6 text-4xl">{t.booking.chooseMaster}</h2>
           <div className="grid gap-2">
             <button
               type="button"
@@ -277,8 +277,8 @@ export default function BookingWizard() {
 
         {/* Шаг 3 — дата и время */}
         <Step title={booking.steps[2].title} description={booking.steps[2].description}>
-          <h2 className="h-display mb-6 text-4xl">Выберите дату и время</h2>
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" role="listbox" aria-label="Дата">
+          <h2 className="h-display mb-6 text-4xl">{t.booking.chooseTime}</h2>
+          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" role="listbox" aria-label={t.booking.dateLabel}>
             {days.map((ymd, i) => {
               const d = ymdToLabelDate(ymd);
               return (
@@ -297,7 +297,7 @@ export default function BookingWizard() {
                   dayIndex === i ? "border-ink bg-ink text-bg" : "border-line bg-surface hover:border-ink/30"
                 }`}
               >
-                <span className="text-xs capitalize opacity-70">{i === 0 ? "сегодня" : weekday.format(d)}</span>
+                <span className="text-xs capitalize opacity-70">{i === 0 ? t.booking.today : weekday.format(d)}</span>
                 <span className="text-xl font-semibold">{dayNum.format(d)}</span>
                 <span className="text-xs opacity-70">{monthName.format(d)}</span>
               </button>
@@ -309,15 +309,15 @@ export default function BookingWizard() {
             {formError && step === 3 && <p role="alert" className="mb-4 rounded-2xl bg-accent-soft p-4 text-sm font-medium">{formError}</p>}
             {day && <p className="mb-3 text-sm font-medium text-muted first-letter:uppercase">{fullDate.format(ymdToLabelDate(day))}</p>}
             {slotsState === "loading" ? (
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5" aria-busy="true" aria-label="Загружаем свободное время">
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5" aria-busy="true" aria-label={t.booking.loadingSlots}>
                 {Array.from({ length: 6 }, (_, i) => (
                   <span key={i} className="h-[46px] animate-pulse rounded-xl bg-surface-2" />
                 ))}
               </div>
             ) : slotsState === "error" ? (
               <p className="rounded-2xl bg-surface-2 p-5 text-sm text-muted">
-                Не удалось загрузить расписание.{" "}
-                <button type="button" onClick={() => setReload((n) => n + 1)} className="font-semibold text-accent underline">Повторить</button>
+                {t.booking.slotsError}{" "}
+                <button type="button" onClick={() => setReload((n) => n + 1)} className="font-semibold text-accent underline">{t.booking.retry}</button>
               </p>
             ) : slots.length ? (
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
@@ -344,7 +344,7 @@ export default function BookingWizard() {
 
         {/* Шаг 4 — контакты */}
         <Step title={booking.steps[3].title} description={booking.steps[3].description}>
-          <h2 className="h-display mb-6 text-4xl">Как с вами связаться?</h2>
+          <h2 className="h-display mb-6 text-4xl">{t.booking.contactTitle}</h2>
           <form onSubmit={submit} noValidate className="relative flex flex-col gap-5">
             <Honeypot value={trap} onChange={setTrap} />
             <div>
@@ -373,7 +373,7 @@ export default function BookingWizard() {
             </div>
             {formError && <p role="alert" className="rounded-2xl bg-accent-soft p-4 text-sm font-medium">{formError}</p>}
             <button type="submit" disabled={sending} className="btn-primary min-h-14 text-base disabled:opacity-60">
-              {sending ? "Записываем…" : booking.submit}
+              {sending ? t.booking.sending : booking.submit}
             </button>
             <p className="text-sm text-muted">{booking.confirmPromise}</p>
           </form>
@@ -382,16 +382,16 @@ export default function BookingWizard() {
       </Stepper>
 
       {/* Итог записи */}
-      <aside aria-label="Ваша запись" className="card sticky top-24 p-6">
-        <p className="eyebrow mb-4">Ваша запись</p>
+      <aside aria-label={t.booking.summary} className="card sticky top-24 p-6">
+        <p className="eyebrow mb-4">{t.booking.summary}</p>
         <dl className="space-y-4 text-sm">
-          <SummaryRow label="Услуга" value={service ? `${service.name} · ${formatDuration(service.durationMin)}` : "—"} />
+          <SummaryRow label={t.booking.service} value={service ? `${service.name} · ${formatDuration(service.durationMin)}` : "—"} />
           <SummaryRow
-            label="Мастер"
+            label={t.booking.master}
             value={slotMaster ? slotMaster.name : masterId === "any" ? booking.anyMaster : preMaster?.name ?? "—"}
           />
-          <SummaryRow label="Дата и время" value={slot ? `${fullDateTz.format(new Date(slot.start))}, ${formatTime(new Date(slot.start))}` : "—"} />
-          <SummaryRow label="Стоимость" value={service ? formatPrice(service.priceFrom) : "—"} />
+          <SummaryRow label={t.booking.dateTime} value={slot ? `${fullDateTz.format(new Date(slot.start))}, ${formatTime(new Date(slot.start))}` : "—"} />
+          <SummaryRow label={t.booking.price} value={service ? formatPrice(service.priceFrom) : "—"} />
         </dl>
         <p className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-muted">{studio.contacts.address}. {studio.contacts.hours}.</p>
       </aside>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { shop } from "@/content";
+import { shop, ui } from "@/content";
 import ProductArt from "./ProductArt";
 
 export default function Hero() {
@@ -14,9 +14,9 @@ export default function Hero() {
           <p className="mt-6 max-w-[50ch] text-lg leading-relaxed text-muted">{hero.text}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/#catalog" className="btn-primary min-h-14 px-7 text-base">
-              Выбрать десерты <span className="btn-arrow" aria-hidden="true">→</span>
+              {ui.heroCtas.choose} <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
-            <Link href="/#delivery" className="btn-ghost min-h-14 px-7 text-base">Доставка и самовывоз</Link>
+            <Link href="/#delivery" className="btn-ghost min-h-14 px-7 text-base">{ui.heroCtas.delivery}</Link>
           </div>
           <ul className="mt-9 flex flex-wrap gap-2">
             {hero.facts.map((f) => (

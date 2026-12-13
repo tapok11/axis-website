@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { studio } from "@/content";
+import { studio, t } from "@/content";
 import Reveal from "./Reveal";
 
 /** Bento-сетка «Почему мы»: 1 большая карточка с фото + 4 факта. */
@@ -9,8 +9,8 @@ export default function WhyUs() {
     <section aria-labelledby="why-title" className="section">
       <div className="container-x">
         <Reveal>
-          <p className="eyebrow mb-4">Почему мы</p>
-          <h2 id="why-title" className="h-section max-w-[16ch]">Спокойно, красиво и без сюрпризов</h2>
+          <p className="eyebrow mb-4">{t.sections.why.eyebrow}</p>
+          <h2 id="why-title" className="h-section max-w-[16ch]">{t.sections.why.title}</h2>
         </Reveal>
         <div className="mt-12 grid gap-3 md:grid-cols-4 md:grid-rows-2">
           <Reveal className="md:col-span-2 md:row-span-2">
