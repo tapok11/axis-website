@@ -34,9 +34,9 @@ export const clinic: ClinicContent = {
     addressNote: "Демонстрационный адрес",
     phone: "+7 (700) 000-00-02",
     phoneHref: "tel:+77000000002",
-    whatsapp: "https://wa.me/77000000002",
-    telegram: "https://t.me/",
-    instagram: "https://instagram.com/",
+    whatsapp: "", // демо: номера нет — ссылка скрыта
+    telegram: "",
+    instagram: "",
     hours: "Пн–Сб 9:00–20:00",
     lat: 43.2262,
     lon: 76.9086,

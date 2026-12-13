@@ -56,6 +56,7 @@ export interface StudioContent {
     addressNote: string;
     phone: string;
     phoneHref: string;
+    /** Ссылки на мессенджеры и соцсети. Пустая строка — ссылка не показывается. */
     whatsapp: string;
     telegram: string;
     instagram: string;

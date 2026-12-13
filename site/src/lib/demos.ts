@@ -15,7 +15,8 @@ const urls: Record<DemoLink["env"], string | undefined> = {
   clinic,
   clinicCalc: clinic && `${clinic.replace(/\/$/, "")}/calculator`,
   autopilot: env("AUTOPILOT"),
-  shop: env("SHOP"),
+  // Магазин уже задеплоен: адрес по умолчанию, пока DEMO_SHOP_URL не задан в Vercel
+  shop: env("SHOP") || "https://04-local-shop.vercel.app",
 };
 
 export const demoUrl = (env: DemoLink["env"]) => urls[env] || null;
