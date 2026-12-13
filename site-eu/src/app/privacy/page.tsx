@@ -3,7 +3,7 @@ import Link from "next/link";
 import { market } from "@/config/markets";
 import { site } from "@/content";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
-import { contacts, legalInfo } from "@/lib/contacts";
+import { contacts } from "@/lib/contacts";
 
 export const metadata: Metadata = {
   title: site.seo.privacyTitle,
@@ -113,14 +113,11 @@ export default function PrivacyPage() {
             <h2 id="p9">9. Contact</h2>
             <p>To exercise your rights or ask about your data, contact us:</p>
             <ul className="mt-3">
-              <li>
-                Email:{" "}
-                {contacts.email ? (
-                  <a href={contacts.email.url} className={link}>{contacts.email.label}</a>
-                ) : (
-                  <span className="text-ink">{legalInfo.email}</span>
-                )}
-              </li>
+              {contacts.email && (
+                <li>
+                  Email: <a href={contacts.email.url} className={link}>{contacts.email.label}</a>
+                </li>
+              )}
               {contacts.whatsapp && (
                 <li>WhatsApp: <a href={contacts.whatsapp.url} target="_blank" rel="noopener noreferrer" className={link}>{contacts.whatsapp.label}</a></li>
               )}

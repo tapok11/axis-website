@@ -1,4 +1,5 @@
 import type { AxisContent } from "../types";
+import { demosInEnglish } from "@/lib/demos";
 
 /**
  * Copy for the Axis Website studio site, European market (EU / UK), in English.
@@ -38,7 +39,7 @@ export const axis: AxisContent = {
     eyebrow: "Web studio · Europe",
     title: "Websites that book clients while you work",
     accentWord: "book",
-    text: "For salons, barbershops, clinics, boutique hotels, studios and local shops. Online booking without double-booking, instant price calculators, Google review requests and client reminders — every inquiry lands straight in your inbox, WhatsApp or Telegram.",
+    text: "For salons, barbershops, clinics, wellness studios and local shops. Online booking without double-booking, instant price calculators, Google review requests and client reminders — every inquiry lands straight in your inbox, WhatsApp or Telegram.",
     facts: ["Booking 24/7", "Google Maps & Reviews", "GDPR & cookie ready", "WCAG 2.1 AA accessible"],
   },
   demos: [
@@ -113,8 +114,11 @@ export const axis: AxisContent = {
       mockup: "autopilot",
     },
   ],
-  demosNote:
-    "The live demos currently run with a Russian-language interface and sample data from our first market. Your website is built on the same engine in your languages, with € pricing, Google Maps and GDPR-ready forms.",
+  demosNote: demosInEnglish
+    ? "All live demos run on sample data. Your website is built on the same engine in your languages, with € pricing, Google Maps and GDPR-ready forms."
+    : "The live demos currently run with a Russian-language interface and sample data from our first market. Your website is built on the same engine in your languages, with € pricing, Google Maps and GDPR-ready forms.",
+  demoLangLabel: demosInEnglish ? "" : "Interface in Russian · sample data",
+  salonNote: "The salon’s booking calendar is being reconnected right now. The barbershop shows the full booking flow.",
   marquee: [
     "Beauty salons",
     "Barbershops",
@@ -254,7 +258,7 @@ export const axis: AxisContent = {
     },
     {
       q: "Are the demos on this site templates?",
-      a: "They are working websites on our engine: you can book a slot, estimate a price and test the review bot. The demos currently use a Russian-language interface and sample data. Your site is built on the same foundation, with your language, texts, photos, colours and services.",
+      a: "They are working websites on our engine: you can book a slot, estimate a price and test the review bot. " + (demosInEnglish ? "The demos use sample data." : "The demos currently use a Russian-language interface and sample data.") + " Your site is built on the same foundation, with your language, texts, photos, colours and services.",
     },
   ],
   contact: {

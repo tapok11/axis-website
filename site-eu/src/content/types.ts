@@ -46,6 +46,10 @@ export interface AxisContent {
   demos: DemoCase[];
   /** Honest note about the demos (language, sample data) */
   demosNote: string;
+  /** Подпись у кнопок демо про язык интерфейса; пустая — не показывать */
+  demoLangLabel: string;
+  /** Честная подпись у салона, пока запись не подключена */
+  salonNote: string;
   marquee: string[];
   directions: Direction[];
   standard: { title: string; items: { text: string; featured?: boolean }[]; security: string[] };
