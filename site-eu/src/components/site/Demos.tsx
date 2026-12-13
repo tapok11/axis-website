@@ -1,5 +1,5 @@
 import { site } from "@/content";
-import { demoUrl } from "@/lib/demos";
+import { demoUrl, salonNoteOn } from "@/lib/demos";
 import { DemoMockup } from "./Mockups";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
@@ -54,6 +54,22 @@ export default function Demos() {
                     );
                   })}
                 </div>
+                {(site.demoLangLabel || (d.id === "beauty" && salonNoteOn)) && (
+                  <ul className="mt-3 space-y-1 text-xs leading-relaxed text-muted">
+                    {site.demoLangLabel && (
+                      <li className="flex gap-2">
+                        <span aria-hidden="true">ⓘ</span>
+                        {site.demoLangLabel}
+                      </li>
+                    )}
+                    {d.id === "beauty" && salonNoteOn && (
+                      <li className="flex gap-2">
+                        <span aria-hidden="true">ⓘ</span>
+                        {site.salonNote}
+                      </li>
+                    )}
+                  </ul>
+                )}
                 <p className="mt-4 flex gap-2.5 text-sm leading-relaxed text-muted">
                   <span aria-hidden="true" className="shrink-0 text-accent">↳</span>
                   <span>
