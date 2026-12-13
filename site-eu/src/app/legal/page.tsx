@@ -14,7 +14,7 @@ const link = "text-ink underline underline-offset-2";
 
 /**
  * Legal Notice / Impressum (EU transparency, § 5 DDG in Germany).
- * Owner, address and VAT ID come from NEXT_PUBLIC_LEGAL_* variables; until set, clearly labelled placeholders are shown.
+ * Owner, address and VAT ID: see legalInfo in src/lib/contacts.ts.
  */
 export default function LegalPage() {
   return (
@@ -36,8 +36,12 @@ export default function LegalPage() {
               <dd>{legalInfo.address}</dd>
               <dt className="text-sm text-muted">Email</dt>
               <dd>{contacts.email ? <a href={contacts.email.url} className={link}>{contacts.email.label}</a> : legalInfo.email}</dd>
-              <dt className="text-sm text-muted">VAT / registration</dt>
-              <dd>{legalInfo.vatId}</dd>
+              {legalInfo.vatId && (
+                <>
+                  <dt className="text-sm text-muted">VAT / registration</dt>
+                  <dd>{legalInfo.vatId}</dd>
+                </>
+              )}
             </dl>
           </section>
           <section aria-labelledby="l2">

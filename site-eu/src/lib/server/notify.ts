@@ -1,9 +1,10 @@
 import "server-only";
+import { STUDIO_EMAIL } from "@/lib/contacts";
 
 /**
  * Уведомления владельцу:
  * - Telegram или WhatsApp (NOTIFY_CHANNEL);
- * - плюс письмо на email через Resend, если заданы RESEND_API_KEY и LEAD_EMAIL_TO.
+ * - плюс письмо на email через Resend, если задан RESEND_API_KEY (адрес — LEAD_EMAIL_TO или почта студии).
  * Каналы работают независимо. Ошибка отправки не ломает заявку — она уже сохранена.
  */
 const channel = (process.env.NOTIFY_CHANNEL ?? "telegram").toLowerCase();
@@ -23,7 +24,8 @@ const isEmail = (s: string) => /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(
 
 async function email(title: string, lines: [string, string][], replyTo?: string) {
   const key = process.env.RESEND_API_KEY;
-  const to = (process.env.LEAD_EMAIL_TO ?? "").split(",").map((s) => s.trim()).filter(isEmail);
+  // По умолчанию — рабочая почта студии из src/lib/contacts.ts
+  const to = (process.env.LEAD_EMAIL_TO || STUDIO_EMAIL).split(",").map((s) => s.trim()).filter(isEmail);
   if (!key || to.length === 0) return;
   const from = process.env.LEAD_EMAIL_FROM || "Axis Website <onboarding@resend.dev>";
   const rows = lines
