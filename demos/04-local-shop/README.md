@@ -20,8 +20,15 @@
 Канал выбирается переменной `NOTIFY_CHANNEL` (`telegram` по умолчанию или `whatsapp`).
 - **Telegram:** создать бота у @BotFather → `TELEGRAM_BOT_TOKEN`; нажать у бота /start; узнать свой id у @userinfobot
   → `TELEGRAM_CHAT_ID` (для группы — добавить бота в группу, id группы начинается с `-`).
-- **WhatsApp:** нужен WhatsApp Cloud API в Meta Business → `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`,
-  `WHATSAPP_TO` (номер получателя без «+»).
+- **WhatsApp** (`NOTIFY_CHANNEL=whatsapp`): нужен WhatsApp Cloud API от Meta.
+  1. developers.facebook.com → создать приложение (тип Business) → добавить продукт WhatsApp.
+  2. В WhatsApp → API Setup: `Phone number ID` → `WHATSAPP_PHONE_NUMBER_ID`; в поле «To» добавить и подтвердить
+     свой номер (для тестового номера Meta — до 5 получателей) → `WHATSAPP_TO`.
+  3. Токен: временный со страницы API Setup живёт 24 часа, для работы — постоянный токен системного пользователя
+     (Business Settings → System users, права `whatsapp_business_messaging`) → `WHATSAPP_TOKEN`.
+  4. Правило Meta: обычный текст доходит, только если получатель писал на этот номер за последние 24 часа.
+     Чтобы заказы приходили всегда, создать шаблон (WhatsApp Manager → Message templates, категория «Утилиты»,
+     язык русский, текст вида «Новый заказ: {{1}}»), дождаться одобрения и вписать его имя в `WHATSAPP_TEMPLATE`.
 
 Ошибка отправки не ломает заказ у покупателя: она только пишется в логи Vercel (`[notify]`).
 
