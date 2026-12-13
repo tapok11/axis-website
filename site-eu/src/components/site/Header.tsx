@@ -39,10 +39,15 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
-        scrolled || open ? "bg-bg/80 shadow-[0_1px_0_var(--line)] backdrop-blur-xl" : "bg-transparent"
-      }`}
+      className="fixed inset-x-0 top-0 z-50"
     >
+      {/* Blur lives on its own layer: backdrop-filter on <header> would trap the fixed mobile menu inside the 72px bar */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 -z-10 transition-[background-color,box-shadow] duration-300 ${
+          open ? "bg-bg shadow-[0_1px_0_var(--line)]" : scrolled ? "bg-bg/80 shadow-[0_1px_0_var(--line)] backdrop-blur-xl" : "bg-transparent"
+        }`}
+      />
       <div className="container-x flex h-[72px] items-center justify-between gap-6 px-5 md:px-10">
         <Logo onClick={close} />
         <nav aria-label="Main navigation" className="hidden lg:block">
