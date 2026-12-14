@@ -38,3 +38,13 @@ export function candidateStarts(master: Master, service: Service, ymd: string, n
   }
   return out;
 }
+
+/**
+ * Есть ли в этот день хоть одно окно по графику (без учёта занятости):
+ * мастер работает в этот день недели и заведение ещё не закрылось.
+ * Нужна в браузере, чтобы не показывать пустые дни как доступные.
+ */
+export function dayHasHours(service: Service, masterId: string, ymd: string, now = new Date()): boolean {
+  const masters = masterId === "any" ? mastersFor(service) : mastersFor(service).filter((m) => m.id === masterId);
+  return masters.some((m) => candidateStarts(m, service, ymd, now).length > 0);
+}

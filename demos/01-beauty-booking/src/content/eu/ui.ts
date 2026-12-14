@@ -42,6 +42,7 @@ export const ui: UiText = {
     chooseTime: "Choose a date and time",
     dateLabel: "Date",
     today: "today",
+    dayOff: "no appointments",
     loadingSlots: "Loading available times",
     slotsError: "We couldn’t load the schedule.",
     retry: "Try again",
