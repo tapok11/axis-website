@@ -6,7 +6,7 @@ import Stepper, { Step } from "@/components/react-bits/Stepper/Stepper";
 import { studio, t } from "@/content";
 import { formatDuration, formatPrice, formatTime, isPhoneComplete } from "@/lib/format";
 import { BOOKING_STORAGE_KEY, ERROR_TEXT, postJson, type BookingSummary } from "@/lib/booking";
-import { HORIZON_DAYS, mastersFor, type Slot } from "@/lib/schedule";
+import { HORIZON_DAYS, dayHasHours, mastersFor, type Slot } from "@/lib/schedule";
 import { addDaysYmd, todayYmd, ymdToLabelDate } from "@/lib/dates";
 import { market } from "@/config/markets";
 import PhoneInput from "@/components/forms/PhoneInput";
@@ -50,7 +50,12 @@ export default function BookingWizard() {
   // Даты — по часовому поясу заведения, считаем только в браузере
   const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const today = hydrated ? todayYmd() : "";
-  const days = today ? Array.from({ length: HORIZON_DAYS }, (_, i) => addDaysYmd(today, i)) : [];
+  // Если заведение сегодня уже закрылось (или до закрытия меньше часа) — «Сегодня» не показываем вовсе,
+  // иначе человек видит пустой день, а у посетителя из другого часового пояса это ещё и «вчера».
+  const todayOpen = today ? services.some((s) => dayHasHours(s, "any", today)) : false;
+  const days = today
+    ? Array.from({ length: HORIZON_DAYS }, (_, i) => addDaysYmd(today, i)).filter((d) => d !== today || todayOpen)
+    : [];
 
   // Предвыбор из ссылки: /booking?service=… или /booking?master=…
   useEffect(() => {
@@ -69,19 +74,31 @@ export default function BookingWizard() {
   const service = services.find((s) => s.id === serviceId);
   const masters = mastersFor(service);
   const day = days[dayIndex];
+  // Дни, когда по графику работать некому (выходной у мастера, заведение уже закрыто), — неактивны
+  const dayOpen = (ymd: string) => !service || !masterId || dayHasHours(service, masterId, ymd);
   const slotMaster = studio.masters.find((m) => m.id === slot?.masterId);
 
   // Загружаем свободные окна с сервера
   useEffect(() => {
     if (!service || !masterId || !day) return;
+    if (!dayHasHours(service, masterId, day)) {
+      // Выходной по графику — к серверу не ходим; пока дату не выбрали сами, сдвигаемся на следующий день
+      if (!dayTouched && dayIndex < days.length - 1) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- автопереход на ближайший рабочий день
+        setDayIndex((i) => i + 1);
+      } else {
+        setSlots([]);
+        setSlotsState("idle");
+      }
+      return;
+    }
     const ctrl = new AbortController();
     const q = new URLSearchParams({ service: service.id, master: masterId, date: day });
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- индикатор загрузки внешних данных
     setSlotsState("loading");
     fetch(`/api/slots?${q}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d: { slots: Slot[] }) => {
-        if (!d.slots.length && !dayTouched && dayIndex < HORIZON_DAYS - 1) {
+        if (!d.slots.length && !dayTouched && dayIndex < days.length - 1) {
           setDayIndex((i) => i + 1);
           return;
         }
@@ -95,7 +112,7 @@ export default function BookingWizard() {
         setSlotsState("error");
       });
     return () => ctrl.abort();
-  }, [service, masterId, day, reload, dayTouched, dayIndex]);
+  }, [service, masterId, day, reload, dayTouched, dayIndex, days.length]);
 
   // Если мастер выбран заранее (с карточки мастера), показываем только его услуги
   const preMaster = studio.masters.find((m) => m.id === masterId);
@@ -114,6 +131,9 @@ export default function BookingWizard() {
 
   function pickMaster(id: string) {
     setMasterId(id);
+    // У другого мастера другой график — снова ищем ближайший день со свободным временем
+    setDayIndex(0);
+    setDayTouched(false);
     setSlot(undefined);
     setStep(3);
   }
@@ -281,23 +301,30 @@ export default function BookingWizard() {
           <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" role="listbox" aria-label={t.booking.dateLabel}>
             {days.map((ymd, i) => {
               const d = ymdToLabelDate(ymd);
+              const open = dayOpen(ymd);
               return (
               <button
                 key={ymd}
                 type="button"
                 role="option"
                 aria-selected={dayIndex === i}
-                aria-label={fullDate.format(d)}
+                aria-disabled={!open}
+                disabled={!open}
+                aria-label={open ? fullDate.format(d) : `${fullDate.format(d)} — ${t.booking.dayOff}`}
                 onClick={() => {
                   setDayTouched(true);
                   setDayIndex(i);
                   setSlot(undefined);
                 }}
                 className={`flex w-16 shrink-0 flex-col items-center rounded-2xl border py-3 transition-colors ${
-                  dayIndex === i ? "border-ink bg-ink text-bg" : "border-line bg-surface hover:border-ink/30"
+                  dayIndex === i
+                    ? "border-ink bg-ink text-bg"
+                    : open
+                      ? "border-line bg-surface hover:border-ink/30"
+                      : "cursor-not-allowed border-line/50 bg-transparent opacity-35"
                 }`}
               >
-                <span className="text-xs capitalize opacity-70">{i === 0 ? t.booking.today : weekday.format(d)}</span>
+                <span className="text-xs capitalize opacity-70">{ymd === today ? t.booking.today : weekday.format(d)}</span>
                 <span className="text-xl font-semibold">{dayNum.format(d)}</span>
                 <span className="text-xs opacity-70">{monthName.format(d)}</span>
               </button>

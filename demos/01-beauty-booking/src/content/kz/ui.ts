@@ -42,6 +42,7 @@ export const ui: UiText = {
     chooseTime: "Выберите дату и время",
     dateLabel: "Дата",
     today: "сегодня",
+    dayOff: "нет записи",
     loadingSlots: "Загружаем свободное время",
     slotsError: "Не удалось загрузить расписание.",
     retry: "Повторить",

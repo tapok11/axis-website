@@ -164,6 +164,8 @@ export interface UiText {
     chooseTime: string;
     dateLabel: string;
     today: string;
+    /** Подпись для неактивного дня в календаре (выходной по графику) */
+    dayOff: string;
     loadingSlots: string;
     slotsError: string;
     retry: string;
