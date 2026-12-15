@@ -17,6 +17,8 @@ const urls: Record<DemoLink["env"], string | undefined> = {
   autopilot: env("AUTOPILOT"),
   // Магазин уже задеплоен: адрес по умолчанию, пока DEMO_SHOP_URL не задан в Vercel
   shop: env("SHOP") || "https://04-local-shop.vercel.app",
+  // Демо-админка: без DEMO_ADMIN_URL карточка на сайте не показывается
+  admin: env("ADMIN"),
 };
 
 export const demoUrl = (env: DemoLink["env"]) => urls[env] || null;
