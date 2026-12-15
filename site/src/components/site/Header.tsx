@@ -6,11 +6,39 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { site } from "@/content";
 import Logo from "./Logo";
+import SlickPillIndicator from "./SlickPill";
+import { useSlickPill } from "@/lib/useSlickPill";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
+  // Индикатор в меню: под курсором при наведении, иначе — под разделом, который сейчас на экране.
+  const [active, setActive] = useState<number | null>(null);
+  const [hover, setHover] = useState<number | null>(null);
+  const { containerRef: navBoxRef, indicatorRef: navPillRef } = useSlickPill<HTMLUListElement>({ index: hover ?? active });
+
+  useEffect(() => {
+    const sections = site.nav
+      .map((item, i) => ({ i, el: document.getElementById(item.href.split("#")[1] ?? "") }))
+      .filter((s): s is { i: number; el: HTMLElement } => !!s.el);
+    const visible = new Set<number>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const i = sections.find((s) => s.el === e.target)?.i;
+          if (i === undefined) continue;
+          if (e.isIntersecting) visible.add(i);
+          else visible.delete(i);
+        }
+        setActive(visible.size ? Math.min(...visible) : null);
+      },
+      // Раздел активен, когда пересекает полосу чуть выше середины экрана.
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    sections.forEach((s) => io.observe(s.el));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -45,10 +73,25 @@ export default function Header() {
       <div className="container-x flex h-[72px] items-center justify-between gap-6 px-5 md:px-10">
         <Logo onClick={close} />
         <nav aria-label="Основная навигация" className="hidden lg:block">
-          <ul className="flex items-center gap-7 text-[15px] font-medium">
-            {site.nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="text-muted transition-colors hover:text-ink">
+          <ul
+            ref={navBoxRef}
+            className="relative flex items-center gap-1 text-[15px] font-medium"
+            onPointerLeave={() => setHover(null)}
+            onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHover(null)}
+          >
+            <SlickPillIndicator indicatorRef={navPillRef} />
+            {site.nav.map((item, i) => (
+              <li key={item.href} className="relative z-[1]">
+                <Link
+                  href={item.href}
+                  data-slick-item
+                  aria-current={active === i ? "location" : undefined}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && setHover(i)}
+                  onFocus={() => setHover(i)}
+                  className={`block rounded-[14px] px-3.5 py-2 transition-colors duration-300 hover:text-ink ${
+                    (hover ?? active) === i ? "text-ink" : "text-muted"
+                  }`}
+                >
                   {item.label}
                 </Link>
               </li>
