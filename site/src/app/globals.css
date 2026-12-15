@@ -1,19 +1,21 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
-/* ===== Тема Axis Website: тёмная, акцент — лайм ===== */
+/* ===== Тема Axis Website: тёплый графит, акцент — приглушённое шампанское =====
+   Раньше был кислотный лайм на холодном чёрном — для салонов, кондитерских и клиник
+   это читалось как «IT-шаблон». Контраст текста сохранён (ink ≈ 16:1, muted ≈ 7:1, accent ≈ 11:1). */
 :root {
-  --bg: #0c0c0f;
-  --surface: #151519;
-  --surface-2: #1d1d23;
-  --ink: #f3f2ec;
-  --muted: #a3a2ad;
-  --line: rgb(243 242 236 / 0.1);
-  --accent: #c8f169;
-  --accent-ink: #0c0c0f;
-  --accent-soft: #252b17;
-  --dark: #08080a;
-  --dark-ink: #f3f2ec;
+  --bg: #12110f;
+  --surface: #1a1916;
+  --surface-2: #23211d;
+  --ink: #f4efe6;
+  --muted: #aba495;
+  --line: rgb(244 239 230 / 0.1);
+  --accent: #e2bf8f;
+  --accent-ink: #1a140c;
+  --accent-soft: #2e271d;
+  --dark: #0d0c0a;
+  --dark-ink: #f4efe6;
   --danger: #ff9b8f;
 }
 
@@ -88,7 +90,7 @@ section[id] {
 }
 
 @utility btn-primary {
-  @apply btn bg-accent text-accent-ink shadow-[0_10px_30px_-12px_var(--accent)] hover:brightness-110;
+  @apply btn bg-accent text-accent-ink shadow-[0_10px_30px_-16px_var(--accent)] hover:brightness-105;
 }
 
 @utility btn-ghost {

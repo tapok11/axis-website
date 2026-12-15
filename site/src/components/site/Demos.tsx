@@ -13,7 +13,7 @@ export default function Demos() {
           id="demos-title"
           eyebrow="Живые демо"
           title="Не картинки, а сайты, которые работают"
-          text="Вместо чужих логотипов и выдуманных отзывов — живые демки на нашем движке, по одной на каждую нишу. Откройте, запишитесь, соберите корзину, посчитайте цену, поставьте оценку боту."
+          text="Интерактивные прототипы рабочих решений студии, по одному на каждую нишу. Откройте с телефона и попробуйте как клиент: запишитесь, соберите корзину, посчитайте цену, поставьте оценку боту."
         />
         <div className="space-y-24 md:space-y-32">
           {site.demos.map((d, i) => (
@@ -29,7 +29,7 @@ export default function Demos() {
                 </p>
                 <h3 id={`demo-${d.id}`} className="h-display mt-4 text-[26px] md:text-4xl">{d.title}</h3>
                 <p className="mt-5 leading-relaxed text-muted">{d.text}</p>
-                <p className="mt-7 text-sm font-semibold">Работает по-настоящему:</p>
+                <p className="mt-7 text-sm font-semibold">Что получает бизнес:</p>
                 <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
                   {d.works.map((w) => (
                     <li key={w} className="flex gap-2.5 rounded-2xl bg-surface p-3.5 text-sm leading-snug">
@@ -38,6 +38,10 @@ export default function Demos() {
                     </li>
                   ))}
                 </ul>
+                <div className="mt-6 rounded-2xl border border-line p-4 md:p-5">
+                  <p className="text-[15px] font-semibold">{d.objection.q}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{d.objection.a}</p>
+                </div>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {d.links.map((l, j) => {
                     const href = demoUrl(l.env);

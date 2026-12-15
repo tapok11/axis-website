@@ -18,3 +18,10 @@ export const contacts = {
 };
 
 export const hasMessengers = Boolean(contacts.whatsapp || contacts.telegram);
+
+/**
+ * Имя основателя (NEXT_PUBLIC_FOUNDER_NAME), например «Тайып».
+ * Пока не задано — строка про основателя на сайте не показывается (никаких заглушек в квадратных скобках).
+ */
+const founderRaw = (process.env.NEXT_PUBLIC_FOUNDER_NAME ?? "").trim();
+export const founderName = founderRaw && !/[\[\]<>]/.test(founderRaw) && founderRaw.length <= 60 ? founderRaw : null;

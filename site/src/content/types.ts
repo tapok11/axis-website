@@ -16,6 +16,36 @@ export interface DemoCase {
   /** Одна строка: что покликать внутри демки */
   scenario: string;
   mockup: "beauty" | "clinic" | "autopilot" | "shop";
+  /** Главное сомнение покупателя и честный ответ на него */
+  objection: { q: string; a: string };
+}
+
+export interface PricingPlan {
+  id: string;
+  title: string;
+  /** Для кого тариф */
+  who: string;
+  /** «от 49 000 ₸» или «после созвона» */
+  price: string;
+  priceNote: string;
+  includes: string[];
+  /** От чего зависит итоговая цена */
+  dependsOn: string;
+  featured?: boolean;
+}
+
+export interface Pricing {
+  title: string;
+  text: string;
+  plans: PricingPlan[];
+  why: { title: string; text: string };
+  extras: { title: string; items: { name: string; cost: string }[] };
+  payment: { title: string; items: string[] };
+}
+
+export interface Guarantee {
+  title: string;
+  text: string;
 }
 
 export interface Direction {
@@ -37,9 +67,14 @@ export interface AxisContent {
   nav: { label: string; href: string }[];
   ui: { cta: string; ctaShort: string; home: string; privacyLink: string; demosCta: string };
   hero: { eyebrow: string; title: string; accentWord: string; text: string; facts: string[] };
+  /** Строка про основателя. {name} подставляется из NEXT_PUBLIC_FOUNDER_NAME; без неё блок скрыт */
+  founder: { role: string; line: string };
+  /** Подпись про демки в футере */
+  demosNote: string;
   demos: DemoCase[];
   directions: Direction[];
-  standard: { title: string; items: string[]; security: string[] };
+  pricing: Pricing;
+  guarantees: { title: string; text: string; items: Guarantee[] };
   process: { title: string; text: string; result: string; time: string }[];
   /** Ориентир по цене и сроку под этапами */
   processSummary: { price: string; time: string; note: string };
