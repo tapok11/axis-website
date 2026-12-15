@@ -25,7 +25,7 @@ export interface PricingPlan {
   title: string;
   /** Для кого тариф */
   who: string;
-  /** «от 49 000 ₸» или «после созвона» */
+  /** «от 59 000 ₸» или «после созвона» */
   price: string;
   priceNote: string;
   includes: string[];
@@ -38,6 +38,14 @@ export interface Pricing {
   title: string;
   text: string;
   plans: PricingPlan[];
+  /** Сравнение с округлёнными ориентирами рынка — без названий конкурентов */
+  comparison: {
+    title: string;
+    text: string;
+    columns: { freelance: string; studio: string; axis: string };
+    rows: { task: string; freelance: string; studio: string; axis: string }[];
+    note: string;
+  };
   why: { title: string; text: string };
   extras: { title: string; items: { name: string; cost: string }[] };
   payment: { title: string; items: string[] };
