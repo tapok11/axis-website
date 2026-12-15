@@ -16,7 +16,7 @@ export default function Demos() {
           text="Интерактивные прототипы рабочих решений студии, по одному на каждую нишу. Откройте с телефона и попробуйте как клиент: запишитесь, соберите корзину, посчитайте цену, поставьте оценку боту."
         />
         <div className="space-y-24 md:space-y-32">
-          {site.demos.map((d, i) => (
+          {site.demos.filter((d) => !d.hideWithoutUrl || demoUrl(d.links[0].env)).map((d, i) => (
             <article key={d.id} aria-labelledby={`demo-${d.id}`} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
               <Reveal className={i % 2 ? "lg:order-2" : ""}>
                 <DemoMockup kind={d.mockup} />

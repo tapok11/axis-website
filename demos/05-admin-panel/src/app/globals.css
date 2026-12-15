@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/* ===== Тема «Axis Админка»: тёплый графит студии, акцент — приглушённое шампанское =====
+   Те же токены, что на сайте-визитке Axis Website. Контраст: ink ≈ 16:1, muted ≈ 7:1, accent ≈ 11:1. */
+:root {
+  --bg: #12110f;
+  --surface: #1a1916;
+  --surface-2: #23211d;
+  --surface-3: #2c2924;
+  --ink: #f4efe6;
+  --muted: #aba495;
+  --line: rgb(244 239 230 / 0.1);
+  --line-strong: rgb(244 239 230 / 0.18);
+  --accent: #e2bf8f;
+  --accent-ink: #1a140c;
+  --accent-soft: #2e271d;
+  /* График: одна серия, проверено валидатором dataviz на тёмной поверхности (#1a1916) */
+  --chart: #c08a40;
+  --chart-muted: #4a443a;
+  /* Статусы: всегда со значком и подписью, не только цветом */
+  --good: #8fd3a8;
+  --good-soft: rgb(143 211 168 / 0.12);
+  --warning: #f0c070;
+  --warning-soft: rgb(240 192 112 / 0.12);
+  --critical: #ff9b8f;
+  --critical-soft: rgb(255 155 143 / 0.12);
+  /* Переписка в мессенджере */
+  --chat-bg: #0f1412;
+  --chat-out: #1f3a2c;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Базовый ритм секций — 64 px (правило студии): отступ между крупными блоками экрана */
+@utility stack {
+  @apply space-y-4 md:space-y-6;
+}
+
+@utility h-display {
+  font-family: var(--font-display), sans-serif;
+  @apply font-semibold leading-[1.02] tracking-[-0.03em];
+}
+
+@utility num {
+  font-family: var(--font-display), sans-serif;
+  @apply font-semibold tracking-[-0.04em] tabular-nums;
+}
+
+@utility eyebrow {
+  @apply text-[11px] font-semibold tracking-[0.16em] uppercase text-muted;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-semibold whitespace-nowrap transition-[transform,background-color,color,box-shadow,border-color] duration-200 active:scale-[0.97];
+}
+
+@utility btn-primary {
+  @apply btn bg-accent text-accent-ink shadow-[0_10px_30px_-14px_var(--accent)] hover:brightness-105;
+}
+
+@utility btn-ghost {
+  @apply btn border border-line-strong text-ink hover:bg-surface-2;
+}
+
+@utility btn-sm {
+  @apply min-h-9 px-3.5 text-[13px];
+}
+
+/* Карточка: тонкий бордер, мягкая тень, лёгкий блик сверху */
+@utility card {
+  @apply rounded-3xl border border-line bg-surface shadow-[0_1px_0_rgb(244_239_230/0.04)_inset,0_24px_48px_-32px_rgb(0_0_0/0.8)];
+}
+
+@utility field {
+  @apply w-full rounded-2xl border border-line-strong bg-surface-2 px-4 py-3 text-base text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== slickPill: «жидкий» индикатор активного пункта меню (см. src/lib/useSlickPill.ts) ===== */
+.slick-pill {
+  --t: 0px;
+  --r: 0px;
+  --b: 0px;
+  --l: 0px;
+  --rad: 14px;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0; /* виден после первого замера — без мигания на весь контейнер */
+}
+.slick-pill > span {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+.slick-pill__ring {
+  background: color-mix(in srgb, var(--accent) 50%, transparent);
+  clip-path: inset(var(--t) var(--r) var(--b) var(--l) round var(--rad));
+}
+.slick-pill__fill {
+  background: var(--accent-soft);
+  clip-path: inset(
+    calc(var(--t) + 1px) calc(var(--r) + 1px) calc(var(--b) + 1px) calc(var(--l) + 1px)
+    round max(0px, calc(var(--rad) - 1px))
+  );
+}
+
+/* Новые события в ленте и тосты появляются мягко */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes saved {
+  0% { opacity: 0; transform: scale(0.92); }
+  15% { opacity: 1; transform: none; }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+dialog::backdrop {
+  background: rgb(8 7 6 / 0.7);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

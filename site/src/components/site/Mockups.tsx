@@ -196,7 +196,69 @@ export function ShopCheckout() {
 }
 
 /** Превью для карточки демки */
-export function DemoMockup({ kind }: { kind: "beauty" | "clinic" | "autopilot" | "shop" }) {
+export function AdminScreen() {
+  const bars = [62, 57, 71, 88, 94, 54, 66, 70, 67, 78, 95, 100];
+  return (
+    <div className="relative grid aspect-[16/10] grid-cols-[22%_1fr] bg-[#12110f] text-[#f4efe6]">
+      <div className="space-y-[1.2cqw] border-r border-white/10 p-[3cqw] text-[1.5cqw]">
+        <span className="mb-[2cqw] flex size-[4.4cqw] items-center justify-center rounded-[1.2cqw] bg-[#e2bf8f] text-[2.2cqw] font-bold text-[#1a140c]">A</span>
+        {["Обзор", "Записи", "Цены", "Отзывы 2GIS", "Напоминания"].map((t, i) => (
+          <span key={t} className={`block rounded-[1cqw] px-[1.4cqw] py-[0.9cqw] ${i === 0 ? "border border-[#e2bf8f]/50 bg-[#2e271d] text-[#e2bf8f]" : "text-[#aba495]"}`}>{t}</span>
+        ))}
+      </div>
+      <div className="p-[3cqw]">
+        <span className="block text-[2.6cqw] font-semibold tracking-[-0.03em]">Добрый день, Айгерим</span>
+        <div className="mt-[2cqw] grid grid-cols-3 gap-[1.5cqw]">
+          {[
+            ["Выручка", "5,6 млн ₸"],
+            ["Записи сегодня", "9"],
+            ["2GIS", "4,9 ★"],
+          ].map(([k, v]) => (
+            <span key={k} className="rounded-[1.5cqw] border border-white/10 bg-[#1a1916] p-[1.6cqw]">
+              <span className="block text-[1.3cqw] text-[#aba495]">{k}</span>
+              <span className="text-[2.8cqw] font-bold">{v}</span>
+            </span>
+          ))}
+        </div>
+        <div className="mt-[2cqw] flex h-[40%] items-end gap-[1cqw] rounded-[1.5cqw] border border-white/10 bg-[#1a1916] px-[2.4cqw] pt-[2cqw] pb-[2cqw]">
+          {bars.map((v, i) => (
+            <span key={i} className="flex-1 rounded-t-[0.6cqw]" style={{ height: `${v}%`, background: i === bars.length - 2 ? "#e2bf8f" : "#c08a40" }} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Карточка цены на телефоне: тумблер «В наличии» и «Сохранено» */
+export function AdminPhone() {
+  return (
+    <div className="w-full rounded-[22px] border-[5px] border-[#26241f] bg-[#1a1916] p-3 text-[11px] text-[#f4efe6] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)]">
+      <span className="block text-[12px] font-semibold">Женская стрижка</span>
+      <span className="mt-0.5 block text-[#8fd3a8]">60 мин · На сайте</span>
+      <span className="mt-2.5 flex items-center justify-between gap-2">
+        <span className="rounded-lg border border-white/20 bg-[#23211d] px-2 py-1 text-[12px] font-semibold">9 900 ₸</span>
+        <span className="flex h-[18px] w-8 items-center justify-end rounded-full bg-[#8fd3a8] p-[2px]">
+          <span className="size-3.5 rounded-full bg-[#10241a]" />
+        </span>
+      </span>
+      <span className="mt-2.5 block rounded-full bg-[#8fd3a8]/15 px-2 py-1 text-center text-[10px] font-semibold text-[#8fd3a8]">✓ Сохранено на сайте за 0,6 сек</span>
+    </div>
+  );
+}
+
+export function DemoMockup({ kind }: { kind: "beauty" | "clinic" | "autopilot" | "shop" | "admin" }) {
+  if (kind === "admin")
+    return (
+      <div aria-hidden="true" className="relative sm:pr-[16%]">
+        <Browser url="admin.axis" className="[container-type:inline-size]">
+          <AdminScreen />
+        </Browser>
+        <div className="absolute right-0 -bottom-[8%] hidden w-[34%] sm:block">
+          <AdminPhone />
+        </div>
+      </div>
+    );
   if (kind === "shop")
     return (
       <div aria-hidden="true" className="relative sm:pr-[14%]">
