@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { site } from "@/content";
+import Founder from "./Founder";
 import { AutopilotScreen, ClinicScreen, PhoneChat, SalonScreen } from "./Mockups";
 
 export default function Hero() {
@@ -41,9 +42,9 @@ export default function Hero() {
 
   return (
     <section ref={root} aria-labelledby="hero-title" className="relative overflow-hidden px-5 pt-28 pb-16 md:px-10 md:pt-32 lg:pb-24">
-      {/* Фон: сетка и мягкое свечение акцента */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 [background-image:linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_30%_20%,black,transparent_70%)] opacity-50" />
+      {/* Фон: мягкое тёплое свечение, без «технической» сетки */}
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/3 size-[640px] rounded-full bg-accent/10 blur-[120px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-32 size-[520px] rounded-full bg-[#c98f7a]/10 blur-[120px]" />
 
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
         <div>
@@ -76,6 +77,7 @@ export default function Hero() {
               </li>
             ))}
           </ul>
+          <Founder className="h-fade mt-8 border-t border-line pt-6" />
         </div>
 
         {/* Веер из трёх демок */}

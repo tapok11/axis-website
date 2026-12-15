@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/content";
 import { contacts } from "@/lib/contacts";
 import { TelegramIcon, WhatsAppIcon } from "./Messengers";
+import Founder from "./Founder";
 import Logo from "./Logo";
 
 export default function Footer() {
@@ -10,7 +11,8 @@ export default function Footer() {
       <div className="container-x grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo />
-          <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-muted">{site.brand.tagline}. Работаем онлайн по всему Казахстану.</p>
+          <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-muted">{site.brand.tagline}. Алматы, работаем по всему Казахстану.</p>
+          <Founder compact className="mt-6" />
         </div>
         <nav aria-label="Разделы сайта">
           <p className="eyebrow mb-4">Разделы</p>
@@ -46,7 +48,7 @@ export default function Footer() {
       </div>
       <div className="container-x mt-12 flex flex-wrap justify-between gap-3 border-t border-line pt-6 text-sm text-muted">
         <span>Axis Website</span>
-        <span>Демо на сайте работают на вымышленных данных</span>
+        <span className="max-w-[60ch]">{site.demosNote}</span>
       </div>
     </footer>
   );
