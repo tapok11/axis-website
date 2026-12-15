@@ -161,3 +161,33 @@ section[id] {
   opacity: 0;
   transform: translateY(36px);
 }
+
+/* ===== slickPill: «жидкий» индикатор активного пункта (src/lib/useSlickPill.ts) ===== */
+.slick-pill {
+  --t: 0px;
+  --r: 0px;
+  --b: 0px;
+  --l: 0px;
+  --rad: 14px;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0; /* виден после первого замера — без мигания на весь контейнер */
+}
+.slick-pill > span {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+.slick-pill__ring {
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+  clip-path: inset(var(--t) var(--r) var(--b) var(--l) round var(--rad));
+}
+.slick-pill__fill {
+  background: var(--accent-soft);
+  clip-path: inset(
+    calc(var(--t) + 1px) calc(var(--r) + 1px) calc(var(--b) + 1px) calc(var(--l) + 1px)
+    round max(0px, calc(var(--rad) - 1px))
+  );
+}

@@ -11,6 +11,8 @@ import Honeypot from "@/components/forms/Honeypot";
 import Reveal from "./Reveal";
 import { MessengerButtons } from "./Messengers";
 import { hasMessengers } from "@/lib/contacts";
+import { useSlickPill } from "@/lib/useSlickPill";
+import SlickPillIndicator from "./SlickPill";
 
 /**
  * Заявка на проект. Проверка в браузере — для удобства;
@@ -28,6 +30,8 @@ export default function LeadForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sending, setSending] = useState(false);
   const [formError, setFormError] = useState("");
+  const nicheIndex = contact.niches.indexOf(niche);
+  const { containerRef: nicheBoxRef, indicatorRef: nichePillRef } = useSlickPill<HTMLDivElement>({ index: nicheIndex < 0 ? null : nicheIndex });
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -67,11 +71,15 @@ export default function LeadForm() {
           <Honeypot value={trap} onChange={setTrap} />
           <fieldset>
             <legend className="label">Ваша ниша</legend>
-            <div className="flex flex-wrap gap-2">
+            <div ref={nicheBoxRef} className="relative flex flex-wrap gap-2">
+              <SlickPillIndicator indicatorRef={nichePillRef} radius={999} />
               {contact.niches.map((n) => (
-                <label key={n} className="cursor-pointer">
+                <label key={n} className="relative z-[1] cursor-pointer">
                   <input type="radio" name="niche" value={n} checked={niche === n} onChange={() => setNiche(n)} className="peer sr-only" />
-                  <span className="inline-block rounded-full border border-line px-4 py-2 text-sm transition-colors peer-checked:border-accent peer-checked:bg-accent peer-checked:text-accent-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:bg-surface-2 peer-checked:hover:bg-accent">
+                  <span
+                    data-slick-item
+                    className="inline-block rounded-full border border-line px-4 py-2 text-sm transition-colors duration-300 hover:bg-surface-2 peer-checked:border-transparent peer-checked:text-accent peer-checked:hover:bg-transparent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
+                  >
                     {n}
                   </span>
                 </label>
