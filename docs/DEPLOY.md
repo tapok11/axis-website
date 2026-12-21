@@ -1,6 +1,6 @@
 # Как выложить портфолио на Vercel (бесплатно, HTTPS сам)
 
-Нужно 7 проектов на Vercel. Каждый — отдельная папка. Проще всего: залить папку `axis-website` в GitHub
+Нужно 8 проектов на Vercel. Каждый — отдельная папка. Проще всего: залить папку `axis-website` в GitHub
 (одним репозиторием), а в Vercel при импорте указывать **Root Directory** нужной папки.
 
 | # | Проект на Vercel | Root Directory | Переменные |
@@ -11,7 +11,8 @@
 | 4 | axis-autopilot | `demos/03-autopilot` | — |
 | 6 | axis-shop | `demos/04-local-shop` | — |
 | 7 | axis-admin | `demos/05-admin-panel` | `NEXT_PUBLIC_AXIS_URL` = адрес визитки (кнопка «Хочу такую же») |
-| 5 | axis-website | `site` | адреса 1–4, 6 и 7 (ниже) |
+| 8 | axis-whatsapp | `demos/06-whatsapp-booking` | `NEXT_PUBLIC_AXIS_URL` = адрес визитки (кнопка «Хочу такого бота») |
+| 5 | axis-website | `site` | адреса 1–4, 6, 7 и 8 (ниже) |
 
 Все демки работают **без ключей** (демо-режим). Framework: Next.js определится сам.
 
@@ -20,6 +21,7 @@
 2. В проекте 5 (Settings → Environment Variables) добавить:
    - `DEMO_SALON_URL`, `DEMO_BARBER_URL`, `DEMO_CLINIC_URL`, `DEMO_AUTOPILOT_URL`, `DEMO_SHOP_URL` (можно не задавать: по умолчанию https://04-local-shop.vercel.app) (любой тип, можно Secret; старые имена с NEXT_PUBLIC_ тоже работают)
    - `DEMO_ADMIN_URL` — адрес проекта 7 (демо-админка). Пока не задан, карточки «05 · Админка владельца» на сайте нет.
+   - `DEMO_WHATSAPP_URL` — адрес проекта 8 (запись через WhatsApp). Пока не задан, кнопка в карточке «06» показывает «скоро».
    - **`NEXT_PUBLIC_CONTACT_WHATSAPP`** (цифры, 77001234567) и **`NEXT_PUBLIC_CONTACT_TELEGRAM`** (без @) — без них кнопки мессенджеров в нижней панели, у формы, в футере и в /privacy не показываются. По желанию `NEXT_PUBLIC_CONTACT_EMAIL` (для /privacy).
    - переменные с NEXT_PUBLIC_ вшиваются при сборке: после изменения нужен Redeploy.
    - в демке 4 (Автопилот) и в мини-магазине можно добавить `NEXT_PUBLIC_AXIS_URL` = адрес сайта 5 (ссылка «Сделано в Axis Website»).

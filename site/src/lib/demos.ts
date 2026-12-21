@@ -19,6 +19,8 @@ const urls: Record<DemoLink["env"], string | undefined> = {
   shop: env("SHOP") || "https://04-local-shop.vercel.app",
   // Демо-админка: без DEMO_ADMIN_URL карточка на сайте не показывается
   admin: env("ADMIN"),
+  // Запись через WhatsApp: пока DEMO_WHATSAPP_URL не задан, кнопка «скоро»
+  whatsapp: env("WHATSAPP"),
 };
 
 export const demoUrl = (env: DemoLink["env"]) => urls[env] || null;
