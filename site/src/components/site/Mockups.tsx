@@ -247,7 +247,82 @@ export function AdminPhone() {
   );
 }
 
-export function DemoMockup({ kind }: { kind: "beauty" | "clinic" | "autopilot" | "shop" | "admin" }) {
+/** Чат клиента с ботом записи в WhatsApp */
+export function WhatsAppChat() {
+  const bot = "max-w-[82%] self-start rounded-[12px] rounded-tl-[4px] bg-[#1d2421] px-2.5 py-1.5";
+  const me = "max-w-[78%] self-end rounded-[12px] rounded-tr-[4px] bg-[#1d4433] px-2.5 py-1.5";
+  const btn = "self-start w-[82%] rounded-[10px] bg-[#1d2421] py-1.5 text-center font-medium text-[#5fd39b]";
+  return (
+    <div className="w-full overflow-hidden rounded-[30px] border-[6px] border-[#26241f] bg-[#0d1311] text-[11px] leading-snug text-[#f4efe6] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]">
+      <div className="flex items-center gap-2 bg-[#171d1a] px-3 py-2.5">
+        <span className="grid size-7 place-items-center rounded-full bg-[#e2bf8f] text-[12px] font-bold text-[#1a140c]">Л</span>
+        <span>
+          <span className="block text-[12px] font-semibold">Студия ЛИНИЯ <span className="text-[#5fd39b]">✓</span></span>
+          <span className="block text-[9.5px] text-[#aba495]">бизнес-аккаунт · онлайн</span>
+        </span>
+      </div>
+      <div className="flex flex-col gap-1.5 bg-[radial-gradient(rgb(244_239_230/0.05)_1px,transparent_1px)] bg-[length:14px_14px] p-3">
+        <span className={me}>Здравствуйте, можно на маникюр завтра?</span>
+        <span className={bot}>Конечно! Свободное время — завтра, мастер Алина:</span>
+        <span className={btn}>☰ Выбрать время</span>
+        <span className={me}>13:30</span>
+        <span className={bot}>Готово, Асель, вы записаны ✅<br />Напомню за сутки до визита.</span>
+        <span className={btn}>Мои записи</span>
+      </div>
+    </div>
+  );
+}
+
+/** Журнал салона: новая запись от бота */
+export function WhatsAppJournal() {
+  const rows = ["11:00", "12:00", "13:00", "14:00", "15:00"];
+  return (
+    <div className="relative aspect-[16/10] bg-[#12110f] p-[3.5cqw] text-[#f4efe6]">
+      <div className="flex items-center justify-between">
+        <span className="text-[2.8cqw] font-semibold tracking-[-0.03em]">Журнал салона</span>
+        <span className="flex items-center gap-[1cqw] text-[1.5cqw] text-[#aba495]"><span className="size-[1.2cqw] rounded-full bg-[#8fd3a8]" />обновляется сам</span>
+      </div>
+      <div className="mt-[2.5cqw] grid grid-cols-[8%_repeat(4,1fr)] overflow-hidden rounded-[1.5cqw] border border-white/10 text-[1.45cqw]">
+        <span className="border-b border-white/10 bg-[#23211d]" />
+        {["Айгерим", "Дана", "Алина", "Мадина"].map((m) => (
+          <span key={m} className="border-b border-l border-white/10 bg-[#23211d] px-[1.2cqw] py-[1cqw] font-semibold">{m}</span>
+        ))}
+        {rows.map((t, i) => (
+          <div key={t} className="contents">
+            <span className="px-[0.8cqw] py-[1.6cqw] text-right text-[1.3cqw] text-[#aba495]">{t}</span>
+            {[0, 1, 2, 3].map((c) => {
+              const busy = (i * 3 + c * 5) % 4 === 0;
+              const mine = c === 2 && i === 2;
+              return (
+                <span key={c} className="relative border-l border-t border-white/10 p-[0.6cqw]">
+                  {busy && !mine && <span className="block h-full rounded-[0.6cqw] bg-[repeating-linear-gradient(135deg,rgb(244_239_230/0.08)_0_4px,transparent_4px_8px)]" />}
+                  {mine && (
+                    <span className="absolute inset-x-[0.6cqw] top-[2cqw] z-10 h-[11cqw] rounded-[0.8cqw] bg-[#e2bf8f] p-[0.8cqw] leading-tight text-[#1a140c] shadow-[0_8px_20px_-8px_#e2bf8f]">
+                      <b className="block">13:30 Асель</b>Маникюр<span className="block opacity-70">WhatsApp-бот</span>
+                    </span>
+                  )}
+                </span>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function DemoMockup({ kind }: { kind: "beauty" | "clinic" | "autopilot" | "shop" | "admin" | "whatsapp" }) {
+  if (kind === "whatsapp")
+    return (
+      <div aria-hidden="true" className="relative sm:pl-[14%]">
+        <Browser url="journal.axis" className="[container-type:inline-size]">
+          <WhatsAppJournal />
+        </Browser>
+        <div className="absolute -bottom-[10%] left-0 hidden w-[36%] sm:block">
+          <WhatsAppChat />
+        </div>
+      </div>
+    );
   if (kind === "admin")
     return (
       <div aria-hidden="true" className="relative sm:pr-[16%]">

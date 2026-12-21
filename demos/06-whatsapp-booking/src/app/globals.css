@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/* ===== Тема демо «Запись через WhatsApp»: тёплый графит студии, акцент — приглушённое шампанское =====
+   Те же токены, что на сайте-визитке Axis Website. Контраст: ink ≈ 16:1, muted ≈ 7:1, accent ≈ 11:1. */
+:root {
+  --bg: #12110f;
+  --surface: #1a1916;
+  --surface-2: #23211d;
+  --surface-3: #2c2924;
+  --ink: #f4efe6;
+  --muted: #aba495;
+  --line: rgb(244 239 230 / 0.1);
+  --line-strong: rgb(244 239 230 / 0.18);
+  --accent: #e2bf8f;
+  --accent-ink: #1a140c;
+  --accent-soft: #2e271d;
+  /* График: одна серия, проверено валидатором dataviz на тёмной поверхности (#1a1916) */
+  --chart: #c08a40;
+  --chart-muted: #4a443a;
+  /* Статусы: всегда со значком и подписью, не только цветом */
+  --good: #8fd3a8;
+  --good-soft: rgb(143 211 168 / 0.12);
+  --warning: #f0c070;
+  --warning-soft: rgb(240 192 112 / 0.12);
+  --critical: #ff9b8f;
+  --critical-soft: rgb(255 155 143 / 0.12);
+  /* Переписка в мессенджере */
+  --chat-bg: #0d1311;
+  --chat-out: #1d4433;
+  --wa-in: #1d2421;
+  --wa-head: #171d1a;
+  --wa-green: #5fd39b;
+  --wa-tick: #6cc4ef;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Базовый ритм секций — 64 px (правило студии) */
+@utility section {
+  @apply py-16 lg:py-24;
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-[1200px] px-5 md:px-10;
+}
+
+@utility h-display {
+  font-family: var(--font-display), sans-serif;
+  @apply font-semibold leading-[1.02] tracking-[-0.03em];
+}
+
+@utility num {
+  font-family: var(--font-display), sans-serif;
+  @apply font-semibold tracking-[-0.04em] tabular-nums;
+}
+
+@utility eyebrow {
+  @apply text-[11px] font-semibold tracking-[0.16em] uppercase text-muted;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-semibold whitespace-nowrap transition-[transform,background-color,color,box-shadow,border-color] duration-200 active:scale-[0.97];
+}
+
+@utility btn-primary {
+  @apply btn bg-accent text-accent-ink shadow-[0_10px_30px_-14px_var(--accent)] hover:brightness-105;
+}
+
+@utility btn-ghost {
+  @apply btn border border-line-strong text-ink hover:bg-surface-2;
+}
+
+@utility btn-sm {
+  @apply min-h-9 px-3.5 text-[13px];
+}
+
+/* Карточка: тонкий бордер, мягкая тень, лёгкий блик сверху */
+@utility card {
+  @apply rounded-3xl border border-line bg-surface shadow-[0_1px_0_rgb(244_239_230/0.04)_inset,0_24px_48px_-32px_rgb(0_0_0/0.8)];
+}
+
+@utility field {
+  @apply w-full rounded-2xl border border-line-strong bg-surface-2 px-4 py-3 text-base text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+
+
+/* Телефон клиента */
+.phone {
+  border-radius: 36px;
+  border: 6px solid #26241f;
+  background: var(--chat-bg);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(244 239 230 / 0.06);
+}
+
+/* Фон переписки: мелкий узор из точек */
+.chat-bg {
+  background-color: var(--chat-bg);
+  background-image: radial-gradient(rgb(244 239 230 / 0.045) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Занятая ячейка журнала: штриховка, не только цвет */
+.busy {
+  background: repeating-linear-gradient(135deg, rgb(244 239 230 / 0.07) 0 4px, rgb(244 239 230 / 0.02) 4px 8px);
+}
+
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes booking-in {
+  0% { opacity: 0; transform: scale(0.85); }
+  60% { opacity: 1; transform: scale(1.04); }
+  100% { transform: none; }
+}
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.35; transform: none; }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes live {
+  50% { opacity: 0.35; }
+}
+.msg-in { animation: msg-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.sheet-in { animation: sheet-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.booking-in { animation: booking-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.typing-dot { animation: typing 1s infinite; }
+.live-dot { animation: live 1.6s infinite; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .msg-in, .sheet-in, .booking-in, .typing-dot, .live-dot { animation: none; }
+}

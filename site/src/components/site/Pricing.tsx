@@ -11,9 +11,13 @@ export default function Pricing() {
       <div className="container-x">
         <SectionHead id="price-title" eyebrow="Цены" title={pricing.title} text={pricing.text} />
 
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
           {pricing.plans.map((p, i) => (
-            <li key={p.id} className="h-full">
+            // 5 тарифов: 3 в первом ряду и 2 пошире во втором (на планшете — последний на всю ширину)
+            <li
+              key={p.id}
+              className={`h-full ${i < 3 ? "xl:col-span-2" : "xl:col-span-3"} ${i === pricing.plans.length - 1 && pricing.plans.length % 2 ? "md:col-span-2" : ""}`}
+            >
               <Reveal
                 delay={i * 0.06}
                 className={`flex h-full flex-col rounded-3xl border bg-bg p-6 ${p.featured ? "border-accent/60" : "border-line"}`}

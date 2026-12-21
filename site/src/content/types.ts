@@ -1,7 +1,7 @@
 export interface DemoLink {
   label: string;
   /** Имя переменной окружения с адресом демки на Vercel */
-  env: "salon" | "barber" | "clinic" | "clinicCalc" | "autopilot" | "shop" | "admin";
+  env: "salon" | "barber" | "clinic" | "clinicCalc" | "autopilot" | "shop" | "admin" | "whatsapp";
 }
 
 export interface DemoCase {
@@ -15,7 +15,7 @@ export interface DemoCase {
   links: DemoLink[];
   /** Одна строка: что покликать внутри демки */
   scenario: string;
-  mockup: "beauty" | "clinic" | "autopilot" | "shop" | "admin";
+  mockup: "beauty" | "clinic" | "autopilot" | "shop" | "admin" | "whatsapp";
   /** Скрыть карточку целиком, пока у её первой ссылки нет адреса (для новых демок) */
   hideWithoutUrl?: boolean;
   /** Главное сомнение покупателя и честный ответ на него */
