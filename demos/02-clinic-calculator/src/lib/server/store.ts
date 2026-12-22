@@ -48,7 +48,8 @@ interface Store {
 function supabaseStore(url: string, key: string): Store {
   const headers = {
     apikey: key,
-    Authorization: `Bearer ${key}`,
+    // Новые ключи sb_secret_… — не JWT, их нельзя отправлять в Authorization. Старый service_role (JWT) — можно.
+    ...(key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` }),
     "Content-Type": "application/json",
   };
   const rest = `${url.replace(/\/$/, "")}/rest/v1`;
